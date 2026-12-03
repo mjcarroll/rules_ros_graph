@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-SkOArX4O4kRn1bQTAd434IAwUlRsWRIxpiHaHM5kbbg=",
+    "url": "https://github.com/ros/urdfdom_headers/archive/d80638ab03ab409eca4873c3e34dd36aa8392125.tar.gz",
+    "strip_prefix": "urdfdom_headers-d80638ab03ab409eca4873c3e34dd36aa8392125",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-BD0enetjBGpVTXJ01rny1LEaUsFa1g2wIrzNTG9ua+4="
+    },
+    "patches": {}
+}

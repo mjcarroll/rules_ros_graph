@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-OGrXNDE2S+1agQNO21xG/UoVVK8yh/Af+gZLfHfZkTQ=",
+    "url": "https://github.com/ros2/rosidl_dynamic_typesupport_fastrtps/archive/537c7a6d20a1ac4b4a11a48f865bbf1e1db8ab38.tar.gz",
+    "strip_prefix": "rosidl_dynamic_typesupport_fastrtps-537c7a6d20a1ac4b4a11a48f865bbf1e1db8ab38",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-BSUSg60HQku96xISeQ6FTkuF6azgxTekMuiMX/2N3zI="
+    },
+    "patches": {}
+}

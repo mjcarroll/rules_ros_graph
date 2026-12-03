@@ -1,0 +1,15 @@
+{
+    "integrity": "sha256-pRYuw/zNcMbHSKSy8y5rgj1Od4DT8CjXyUSaga0oh48=",
+    "url": "https://github.com/ament/ament_index/archive/23dceb03f213a6907daf6ed1e5682825f84e42a9.tar.gz",
+    "strip_prefix": "ament_index-23dceb03f213a6907daf6ed1e5682825f84e42a9/ament_index_python",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-10CvTJE2P1uy1NhNlzcoxFEeRSI2IrKf6K3Sde/qVYc=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "test/BUILD.bazel": "sha256-5FHhkt+uzFJkg849kV2mfsA0+f2L8FXl2RF4pPnoZbs="
+    },
+    "patches": {
+        "ament_index_python__search_paths__py.patch": "sha256-yEzU7lSIRJJQnem59bK45uR5VmlAZGrJQZR98GT+4RY=",
+        "ours_test_bazel_isolation.patch": "sha256-s5ye5sMm9LCHzOwfsP50VsC3VsB/ODBIbD6ynRRP8U4="
+    }
+}

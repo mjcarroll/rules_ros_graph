@@ -1,0 +1,32 @@
+diff --git a/test/rcl/test_security.cpp b/test/rcl/test_security.cpp
+index 8d78916..c7c7719 100644
+--- a/test/rcl/test_security.cpp
++++ b/test/rcl/test_security.cpp
+@@ -96,10 +96,15 @@ protected:
+     get_test_asset_dir(test_asset_dir, 1024);
+     char * test_path = rcutils_join_path(test_asset_dir, "test", allocator);
+     resources_path = rcutils_join_path(test_path, "resources", allocator);
++    allocator.deallocate(test_path, allocator.state);
+   }
+ 
+   void TearDown() final
+   {
++    OSRF_TESTING_TOOLS_CPP_SCOPE_EXIT(
++    {
++      allocator.deallocate(resources_path, allocator.state);
++    });
+     OSRF_TESTING_TOOLS_CPP_SCOPE_EXIT(
+     {
+       allocator.deallocate(root_path, allocator.state);
+@@ -389,8 +394,10 @@ TEST_F(TestGetSecureRoot, test_rcl_get_secure_root_with_internal_errors) {
+   EXPECT_TRUE(rcl_error_is_set());
+   rcl_reset_error();
+ 
+-  env[ROS_SECURITY_KEYSTORE_VAR_NAME] = rcutils_join_path(
++  char * keystore_path = rcutils_join_path(
+     resources_path, TEST_SECURITY_DIRECTORY_RESOURCES_DIR_NAME, allocator);
++  env[ROS_SECURITY_KEYSTORE_VAR_NAME] = keystore_path;
++  allocator.deallocate(keystore_path, allocator.state);
+ 
+   // fail to copy ROS_SECURITY_KEYSTORE_VAR_NAME value
+   set_time_bombed_allocator_count(failing_allocator, 0);

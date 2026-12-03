@@ -1,0 +1,9 @@
+{
+    "integrity": "sha256-oq427UZjMyhYNyDNRlI+L3bHoa97W6wUS4GpX7reatc=",
+    "url": "https://github.com/ros2/ros2cli/archive/2b11ee941738313e9ebaa2fe98d53182fc338560.tar.gz",
+    "strip_prefix": "ros2cli-2b11ee941738313e9ebaa2fe98d53182fc338560/ros2log",
+    "overlay": {
+        "BUILD.bazel": "sha256-Oe8Bv1edpLpgx7F3y1+qLVXgO5ID/3sgHSD1AkFFVkU=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    }
+}

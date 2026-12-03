@@ -1,0 +1,38 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+load("//ros_graph:defs.bzl", "nodl_cc_library", "ros_graph", "ros_node")
+
+nodl_cc_library(name = "talker_base", nodl = "talker.nodl.yaml", parameters = True, deps = ["@std_msgs//:cc"])
+
+nodl_cc_library(name = "listener_base", nodl = "listener.nodl.yaml", deps = ["@std_msgs//:cc"])
+
+[cc_binary(name = n, srcs = [n + ".cpp"], deps = [":" + n + "_base"]) for n in ["talker", "listener"]]
+
+ros_node(name = "talker_node", binary = ":talker", nodl = "talker.nodl.yaml")
+
+ros_node(name = "listener_node", binary = ":listener", nodl = "listener.nodl.yaml")
+
+ros_graph(
+    name = "robot",
+    nodes = {"/demo/talker": ":talker_node", "/demo/listener": ":listener_node"},
+    params = {"/demo/talker:period_ms": "200"},
+)
+
+# Broken on purpose: the declaration offers BEST_EFFORT to a RELIABLE subscription.
+ros_node(name = "talker_best_effort_node", binary = ":talker", nodl = "talker_best_effort.nodl.yaml")
+
+ros_graph(
+    name = "bad_qos",
+    nodes = {"/demo/talker": ":talker_best_effort_node", "/demo/listener": ":listener_node"},
+    tags = ["manual"],
+)
+
+# Remapped topic, with the listener provided by something this graph does not start.
+ros_graph(
+    name = "remapped",
+    nodes = {"/demo/talker": ":talker_node"},
+    external = {"/demo/recorder": "listener.nodl.yaml"},
+    remaps = {
+        "/demo/talker:chatter": "words",
+        "/demo/recorder:chatter": "words",
+    },
+)

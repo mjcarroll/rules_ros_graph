@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-rnpZVuIn3KuDnHBGjlBDPXxIYR8L+PDKHZNqSZ5iyj0=",
+    "url": "https://github.com/ros2/rcpputils/archive/2ead63afd104e77a5153b624ee5fa405bf5dee87.tar.gz",
+    "strip_prefix": "rcpputils-2ead63afd104e77a5153b624ee5fa405bf5dee87",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-wveUPr35hDtlE31J677pr/P3ANnvJXp/TRa6hYCl/BI=",
+        "test/BUILD.bazel": "sha256-azK5KiOtng/UIxNJuNM2O2iHZLy5FOHUO3Qrv3Osbm0="
+    },
+    "patches": {
+        "test__test_filesystem_helper_std__cpp.patch": "sha256-M/kBILB5XHtNnoKv/L2rrRAeCLb3ueAzhHkJcGk5NcM="
+    }
+}

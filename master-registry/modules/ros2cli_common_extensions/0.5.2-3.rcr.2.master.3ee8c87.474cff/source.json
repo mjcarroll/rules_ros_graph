@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-h983GvwGwnarT0MUOH0tOOomBgZjMDNUHRSTMLpoMJw=",
+    "url": "https://github.com/ros2/ros2cli_common_extensions/archive/3ee8c87855dde4fb9e349f63b4a349537c990dad.tar.gz",
+    "strip_prefix": "ros2cli_common_extensions-3ee8c87855dde4fb9e349f63b4a349537c990dad/ros2cli_common_extensions",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-okMycgADzmMbf6n2PHUkPrcZoYstVS10PbEicx9Hypo=",
+        "LICENSE": "sha256-xx0jnfkXJvxRnG63LTGOxlggYnIysveWIZ6H3PNdCrQ="
+    },
+    "patches": {}
+}

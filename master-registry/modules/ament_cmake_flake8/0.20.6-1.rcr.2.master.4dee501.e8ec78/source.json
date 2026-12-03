@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-1wjT5T9lbDkoy9d3r8k7z13rxMhEcH76YRpIaofOw1Q=",
+    "url": "https://github.com/ament/ament_lint/archive/4dee501b460ba7a3107c4dd50c3ae5e90c78b359.tar.gz",
+    "strip_prefix": "ament_lint-4dee501b460ba7a3107c4dd50c3ae5e90c78b359/ament_cmake_flake8",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-EdcwvEz8+KwUs27hvc9d5VFGGHxAyak8Z99dJSpfBWc=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    },
+    "patches": {}
+}

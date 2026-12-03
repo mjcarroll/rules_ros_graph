@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-ChDkpIjzNdUHvoJl4hYQOVhek9XX8VU1MNP7S0sVBJc=",
+    "url": "https://github.com/ros2/sros2/archive/bb2505b58b44ab18d1b2005bb22b70c611c58acc.tar.gz",
+    "strip_prefix": "sros2-bb2505b58b44ab18d1b2005bb22b70c611c58acc/sros2_cmake",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-uQYAhNGTrZOefnlDYzOHtQjG0afBNFD/z5pyEGkN8eE=",
+        "LICENSE": "sha256-xx0jnfkXJvxRnG63LTGOxlggYnIysveWIZ6H3PNdCrQ="
+    },
+    "patches": {}
+}

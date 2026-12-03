@@ -1,0 +1,15 @@
+{
+    "integrity": "sha256-pVqyqXhh0GLYQEaM0PPihF0BGKje5HlSqvrAfHfBcFA=",
+    "url": "https://github.com/osrf/osrf_testing_tools_cpp/archive/d1db474242c96ce3088a4b6eb2a07f73928bf0be.tar.gz",
+    "strip_prefix": "osrf_testing_tools_cpp-d1db474242c96ce3088a4b6eb2a07f73928bf0be/osrf_testing_tools_cpp",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-/w6Q4aUbvvCTUeAldyjDpXjw4XS6TbPyX/S5hDIDjOk=",
+        "LICENSE.md": "sha256-7plCHdOgLoo1uKe+/8qqXOOHzx363Lq8Lrc8Dc/PIbc=",
+        "test/BUILD.bazel": "sha256-bZbWmRgbSBBzd/oCb54XGsUqMaQARdTFOBgkk2+3LLE="
+    },
+    "patches": {
+        "src__memory_tools__count_function_occurrences_in_backtrace__hpp.patch": "sha256-tHxgzkXWXSeSgxrpPXFV94iaDmZMAOk65Ju+mrNkK4w=",
+        "src__memory_tools__impl__static_allocator__hpp.patch": "sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    }
+}

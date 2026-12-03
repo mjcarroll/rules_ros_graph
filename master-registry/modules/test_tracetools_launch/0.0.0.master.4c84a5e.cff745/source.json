@@ -1,0 +1,9 @@
+{
+    "integrity": "sha256-xodbjb7S8mem2bOk/NYOyGG8W7yqHBryHKWDLYj1t50=",
+    "url": "https://github.com/ros2/ros2_tracing/archive/4c84a5e340ea03059f569c4ce786d21417e5e017.tar.gz",
+    "strip_prefix": "ros2_tracing-4c84a5e340ea03059f569c4ce786d21417e5e017/test_tracetools_launch",
+    "overlay": {
+        "BUILD.bazel": "sha256-rNndvIml9haPgBCr2bgU/lcfgJ0XxAyqb92A3EcXCrM=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    }
+}

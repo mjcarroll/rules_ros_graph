@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-Zd1wav5S1z0DFSUqYGmoHu5k1utSTrvCmlSDOtGsgz8=",
+    "url": "https://github.com/ros-perception/image_common/archive/05abba50bfe03df0efacfb39e08dc8ae21d15fc7.tar.gz",
+    "strip_prefix": "image_common-05abba50bfe03df0efacfb39e08dc8ae21d15fc7/image_common",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-Y/M76eaZIRTJEdfrcrd/Rb1QQrR20gBGnWsV9QQuFz8="
+    },
+    "patches": {}
+}

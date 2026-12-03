@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-HXD6fa5i4d9tQ8pFTAJ8gNyrikFx7L3APeKvAdWT4k8=",
+    "url": "https://github.com/ros2/rmw_connextdds/archive/a8d8cd46d1c051a2df1cc7f9c3591a622453b942.tar.gz",
+    "strip_prefix": "rmw_connextdds-a8d8cd46d1c051a2df1cc7f9c3591a622453b942/rmw_connextdds_common",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-4dO0JBqzFenf7u5zeUno7gTRzRxE3UWP6AGwRG7+JOY=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    },
+    "patches": {
+        "src__common__rmw_context__cpp.patch": "sha256-oZm+IMlLkIZ5xehlsSLtTuLpVUXvUetR/srseN2NxCc="
+    }
+}

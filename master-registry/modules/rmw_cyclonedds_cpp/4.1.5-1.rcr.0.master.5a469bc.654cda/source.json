@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-8jYg6YpMUDWZ74N/SwmvTl4XOWwRN+gm54YYqic3b4c=",
+    "url": "https://github.com/ros2/rmw_cyclonedds/archive/5a469bc28af38804cf8570b4cbe87d637325fa1b.tar.gz",
+    "strip_prefix": "rmw_cyclonedds-5a469bc28af38804cf8570b4cbe87d637325fa1b/rmw_cyclonedds_cpp",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-LXSF16bSAGBM0AepjefEdp3zo9xF3uPwklfkCZTpvlg=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    },
+    "patches": {
+        "src__type_name__cpp.patch": "sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    }
+}

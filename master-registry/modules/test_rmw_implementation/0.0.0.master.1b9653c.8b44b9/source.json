@@ -1,0 +1,9 @@
+{
+    "integrity": "sha256-7WoHnyL/mhTfWP3f3GefD93mHPmqbIkDmfflJUhI0AQ=",
+    "url": "https://github.com/ros2/rmw_implementation/archive/1b9653c56a1c88682e37acc921a9c3584731c83d.tar.gz",
+    "strip_prefix": "rmw_implementation-1b9653c56a1c88682e37acc921a9c3584731c83d/test_rmw_implementation",
+    "overlay": {
+        "BUILD.bazel": "sha256-B2fs4s9FfmzTv1UQvKeqUDRJS4+NkHQv6E2T6SLou6I=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    }
+}

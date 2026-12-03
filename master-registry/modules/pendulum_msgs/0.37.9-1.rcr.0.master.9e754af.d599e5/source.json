@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-LT3mHcd7RQ6r1j6k3F8SyJjVaOrytAbLhtLyHA+s9JM=",
+    "url": "https://github.com/ros2/demos/archive/9e754afb9eff132d60b2d80202773d101ed54e9f.tar.gz",
+    "strip_prefix": "demos-9e754afb9eff132d60b2d80202773d101ed54e9f/pendulum_msgs",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-QL46k7U5xT57nP3QyRYUMja6cbwFgypEB1khSvTFaAc=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "msg/BUILD.bazel": "sha256-sxKK/jad9Z+lXvnYiFZlNJj5jpkmSyWLxNGEzAimXIA="
+    },
+    "patches": {}
+}

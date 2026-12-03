@@ -1,0 +1,14 @@
+{
+    "integrity": "sha256-vsHrxZmLsGQV1BcBgJs5gVo+h0YZn5Kc6xzPxognStg=",
+    "url": "https://github.com/ros2/rclcpp/archive/2141bd02d80155ec57a1999274a9ccf55fc96543.tar.gz",
+    "strip_prefix": "rclcpp-2141bd02d80155ec57a1999274a9ccf55fc96543/rclcpp_lifecycle",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-nStcZr7eQjQh9jiuqZPxg87RnEpRASbeZFZsgXavrdQ=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "test/BUILD.bazel": "sha256-Qpent/Zjo1Gz6zMg803b5wfrJrJrO4Ia/BPB10W9xCE="
+    },
+    "patches": {
+        "ours_test_wait_for_message_atomic.patch": "sha256-eCwGqkA1Gkp/wVXK5WowQ7ahnsSsB2G3T2og9TMsURk="
+    }
+}

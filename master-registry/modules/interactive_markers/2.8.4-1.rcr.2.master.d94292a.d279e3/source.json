@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-5R++FG7bQZGRh+QATQ1C1bJfCoZTuV/jy+EkUD691EE=",
+    "url": "https://github.com/ros-visualization/interactive_markers/archive/d94292aca162346c8d8ae43475cd69d402fcc7f3.tar.gz",
+    "strip_prefix": "interactive_markers-d94292aca162346c8d8ae43475cd69d402fcc7f3",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-lDORh96MCJNFlulGryxy3TkhrLqGlolnaaPyXu6v2wU=",
+        "test/BUILD.bazel": "sha256-VV6KFvBGQRGgQka5VxHU962FTxy7wHLzO0rGp1KpKCA="
+    },
+    "patches": {}
+}

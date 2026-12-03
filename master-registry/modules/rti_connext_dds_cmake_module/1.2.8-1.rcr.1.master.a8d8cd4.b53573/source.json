@@ -1,0 +1,17 @@
+{
+    "integrity": "sha256-HXD6fa5i4d9tQ8pFTAJ8gNyrikFx7L3APeKvAdWT4k8=",
+    "url": "https://github.com/ros2/rmw_connextdds/archive/a8d8cd46d1c051a2df1cc7f9c3591a622453b942.tar.gz",
+    "strip_prefix": "rmw_connextdds-a8d8cd46d1c051a2df1cc7f9c3591a622453b942/rti_connext_dds_cmake_module",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-bbn4z5xl22ztIMOBi+E92+d72jLVeGsTQQ+qIv4wK7M=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "connext/BUILD.bazel": "sha256-SryMI+6CkmWc2U9h2L/dmZmKeqPbxoR24vT/qVAqedY=",
+        "connext/BUILD.license.bazel": "sha256-M8DqMRQ8oFVJ8VlPKsU+ujLObLfYudUC7w3dnOqm1SY=",
+        "connext/BUILD.sdk.bazel": "sha256-s5h6hV878vd3dTOj/GPF9mKiFnsCANRvlf82bkx56bQ=",
+        "connext/BUILD.stub.bazel": "sha256-meoOof96jVu5TFCH5savdWj8LuY4Nm4t1Zpox2WIqNA=",
+        "connext/RTI_License_Agreement_LM.stub.txt": "sha256-cy0II/Qdv28mILGkrRfW2WaMyZDcxHUEh18hiFB2rpY=",
+        "connext/extensions.bzl": "sha256-fBKWCTlozvuMMqJ51z3JU5tRHZ+r5rEzqzya4OBe+oI="
+    },
+    "patches": {}
+}

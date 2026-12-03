@@ -1,0 +1,15 @@
+{
+    "integrity": "sha256-SJoRoNDLJY199pvp3aiL8vVNGjvWXC9A+Vrdc+AFwcU=",
+    "url": "https://github.com/ros/class_loader/archive/75294007dffe9e2fcca29db850fbc8207152aa08.tar.gz",
+    "strip_prefix": "class_loader-75294007dffe9e2fcca29db850fbc8207152aa08",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-UtSTjw1EB9mqHdqFqfNQc6ElAwqLW8P9LjVrdEsd6sA=",
+        "defs.bzl": "sha256-us3jLmfnFkbgzCIXaY46JMmcUb54iPLiXHKF0WzXPBw=",
+        "test/BUILD.bazel": "sha256-kaxjt15TUhww3pq9Gc4ClzG733uAvusw4PiK3yTws+8="
+    },
+    "patches": {
+        "test__utest__cpp.patch": "sha256-wFxWrSfi83BJozg0tlTyvex3VDJwZzPN2Eq7E98F/lo=",
+        "ours_static_cast_factory.patch": "sha256-8fLFwbhMoZGof22ZoFdB7V9Jk70MGOP7DYNsWN8zaFA="
+    }
+}

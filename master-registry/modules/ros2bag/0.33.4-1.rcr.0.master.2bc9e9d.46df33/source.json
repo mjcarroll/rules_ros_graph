@@ -1,0 +1,16 @@
+{
+    "integrity": "sha256-5L0OD7wKWkNiB79yS5939URmIbl2zBIfNPmGsMi22V8=",
+    "url": "https://github.com/ros2/rosbag2/archive/2bc9e9d41f8aa4dada72a4a974ecc388f75056cd.tar.gz",
+    "strip_prefix": "rosbag2-2bc9e9d41f8aa4dada72a4a974ecc388f75056cd/ros2bag",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-TpoojOoG0pnT/ADjgaCT6ZqYXTyh8PISp5WLOJsYpFk=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "test/BUILD.bazel": "sha256-t3pv58vZDQWnzViZYyJL1iex/T+nyWYE74evMB03Szs="
+    },
+    "patches": {
+        "test__test_cli_extension__py.patch": "sha256-CW2gUiDDms//EwJ0s0ePW6qqVNHm80RitHHVBVU4kdY=",
+        "test__test_info__py.patch": "sha256-HBZNTQQxqaxA6piKLaOi9YOhfTj1clkO9m7z1xGo3+Y=",
+        "test__test_record__py.patch": "sha256-4Ds2Y7yr4zPVafLmD2VSMrB3ziItZUJjHMDBvnhMQsE="
+    }
+}

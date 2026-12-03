@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-LT3mHcd7RQ6r1j6k3F8SyJjVaOrytAbLhtLyHA+s9JM=",
+    "url": "https://github.com/ros2/demos/archive/9e754afb9eff132d60b2d80202773d101ed54e9f.tar.gz",
+    "strip_prefix": "demos-9e754afb9eff132d60b2d80202773d101ed54e9f/composition",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-AbT6RhIjtwvb9DEDllKJuMHaZ1ObpgniIjm+hwdYm3Q=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "launch/BUILD.bazel": "sha256-H3GRhK6lFPSDMqrL0mL11RI58UghjSEw+w8m2wVUf6s=",
+        "test/BUILD.bazel": "sha256-/6BldVkiCfIQXFR++P6YDxzPVEbeFILyC8S9L2NbV3A="
+    },
+    "patches": {}
+}

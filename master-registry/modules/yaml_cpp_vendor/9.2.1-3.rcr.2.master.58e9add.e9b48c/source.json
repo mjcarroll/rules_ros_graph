@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-hDlr4YSxL6yKfpfiEVMCOx2d1VJyqdy1SMnVuvdnmX8=",
+    "url": "https://github.com/ros2/yaml_cpp_vendor/archive/58e9adddaf6eda13d4f49bd85631aefa839df019.tar.gz",
+    "strip_prefix": "yaml_cpp_vendor-58e9adddaf6eda13d4f49bd85631aefa839df019",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-40sPZAGlx8ekhDTllWopJSj+M4uJXzyAIDxtV5keFZo="
+    },
+    "patches": {}
+}

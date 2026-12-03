@@ -1,0 +1,16 @@
+{
+    "integrity": "sha256-M+n2hIbnCqzOTjTgWGD3v/fIFmQKu/vWvyifPexRcIQ=",
+    "url": "https://github.com/ros2/rosidl/archive/514557da9136381fdab232ff5eb274b389334860.tar.gz",
+    "strip_prefix": "rosidl-514557da9136381fdab232ff5eb274b389334860/rosidl_typesupport_introspection_cpp",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-yIRmVJxO3TsX9BASD3pGd3fvpd3+nxtL2r7toauSiFU=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "aspects.bzl": "sha256-8g/q2hVuW5r4WxMviITUaA0J4APtjJknhhC7eUseZHk=",
+        "defs.bzl": "sha256-fB3DeWPVrW9YBhCHdfe2JbsO44MKW4nSCL1+osv4gYY=",
+        "types.bzl": "sha256-ktP1OheYxS4X6C9TtoLMO4XhU+0WjR1nwgVD0GZj5vY="
+    },
+    "patches": {
+        "rosidl_typesupport_introspection_cpp____init____py.patch": "sha256-OBWo7jvtayk+HAAgeY5cEsYg3cfIi+MVyo58eXGBV/0="
+    }
+}

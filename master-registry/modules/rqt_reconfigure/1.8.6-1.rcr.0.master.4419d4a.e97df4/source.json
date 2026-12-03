@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-BZPhxYFX2nezpNToJhv8co+6fYyzXOTg+2OA79MvEOg=",
+    "url": "https://github.com/ros-visualization/rqt_reconfigure/archive/4419d4a9158d598c5aab02f413b1a643c71d16c9.tar.gz",
+    "strip_prefix": "rqt_reconfigure-4419d4a9158d598c5aab02f413b1a643c71d16c9",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-4JEOb8UIIZGM3bKhD5nIq9R6HhXwb3Xp32HW52EhEqk=",
+        "test/BUILD.bazel": "sha256-zUu+QF9bZVvvSz57/jS6elxLcWU8qOq6LIVDiNh3NvY="
+    },
+    "patches": {}
+}

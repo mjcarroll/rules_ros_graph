@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-ChdgyISNu4SnXN7AVtHp8aQMtk0JTUEcXEv5UHihcr0=",
+    "url": "https://github.com/ros2/rpyutils/archive/4801d39189187d783f4a971291fac414fd486941.tar.gz",
+    "strip_prefix": "rpyutils-4801d39189187d783f4a971291fac414fd486941",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-S1OL+UkSxA+caRPm6AeLn33K2NtIgGMxfmyIEPedix8=",
+        "test/BUILD.bazel": "sha256-Nld5pbWcEuxIVW0fcZYWzF2zy77hYTsQ+ZeiLBJOP5o="
+    },
+    "patches": {}
+}

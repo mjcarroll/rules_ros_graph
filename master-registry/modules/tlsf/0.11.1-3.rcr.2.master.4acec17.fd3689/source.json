@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-PJhkzWKUN7KtIseFFrCqb9ZWwlqH9j8vTxKDvNGpbE4=",
+    "url": "https://github.com/ros2/tlsf/archive/4acec178e96fe5c2b3031cef01f7e804888b6b71.tar.gz",
+    "strip_prefix": "tlsf-4acec178e96fe5c2b3031cef01f7e804888b6b71/tlsf",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-oRBcwVcIEqoqrlX4PnjHWLKV+ZaNbPjZIb7+Mm/WorM="
+    },
+    "patches": {}
+}

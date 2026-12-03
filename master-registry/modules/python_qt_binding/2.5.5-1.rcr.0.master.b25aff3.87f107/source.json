@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-e/aOC22Mh2JW3AREpBVeM24xA41OhfncX4OtzkCkFFA=",
+    "url": "https://github.com/ros-visualization/python_qt_binding/archive/b25aff300aaa13edeb083639f24ee4a1c0daec36.tar.gz",
+    "strip_prefix": "python_qt_binding-b25aff300aaa13edeb083639f24ee4a1c0daec36",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-TRFtbeTd3QMF/KtzAAn5PrI9oguPRfIyU/ZfERfqEaQ=",
+        "test/BUILD.bazel": "sha256-B44Lm04PzzZAYM4hfpXKe1Lh25KGP1PcnTrIkiOEV3U="
+    },
+    "patches": {}
+}

@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-t/kYeUDaeff3+W61kNVPYSj3UmQhbtfHC5NCq7BANb8=",
+    "url": "https://github.com/ament/ament_package/archive/6b9fd666d642ee114ee759b4d1228dbcb7ce5392.tar.gz",
+    "strip_prefix": "ament_package-6b9fd666d642ee114ee759b4d1228dbcb7ce5392",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-MjDGeIQIPCjkvYrFHynXofx+Uyryjj6Ovkx3us4O0v4="
+    },
+    "patches": {}
+}

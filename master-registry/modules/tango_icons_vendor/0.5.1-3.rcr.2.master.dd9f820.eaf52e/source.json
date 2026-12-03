@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-IdADAnK/vWTX4QDmCkaYpcEB6g06kY31QR06flwCoys=",
+    "url": "https://github.com/ros-visualization/tango_icons_vendor/archive/dd9f82041aa0c6abd16dc505f806325b922a6fe5.tar.gz",
+    "strip_prefix": "tango_icons_vendor-dd9f82041aa0c6abd16dc505f806325b922a6fe5",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-LTM5XBqjnOg4wBz25eheQaHAk3T6Ep+AVh8H5T44XKI="
+    },
+    "patches": {}
+}

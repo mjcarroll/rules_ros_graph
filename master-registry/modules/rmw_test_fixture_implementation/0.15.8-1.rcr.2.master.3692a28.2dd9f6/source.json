@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-uNKsZKRHEqoec6w3Y77v1XbXIhqtwlPSd5WC8AkVYgE=",
+    "url": "https://github.com/ros2/ament_cmake_ros/archive/3692a28cf50c91f770af63d28d4a304da62d0351.tar.gz",
+    "strip_prefix": "ament_cmake_ros-3692a28cf50c91f770af63d28d4a304da62d0351/rmw_test_fixture_implementation",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-EGnsJziHCDSATiYVd5WjN+y9d0r4phVLfHQA7K7x3zA=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "test/BUILD.bazel": "sha256-BAr1AbP1mLDGN0++rQLIBh6bK0Ms0hoeBiAclfVm3ec="
+    },
+    "patches": {}
+}

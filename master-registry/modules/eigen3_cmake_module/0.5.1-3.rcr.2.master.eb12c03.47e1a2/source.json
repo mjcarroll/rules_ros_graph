@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-V9e+NHUa/aCi6K8Wqolmj5b3WRxpCU0O1neQW7CtAlQ=",
+    "url": "https://github.com/ros2/eigen3_cmake_module/archive/eb12c039056a0a8b809b0f34b60532b5665f0397.tar.gz",
+    "strip_prefix": "eigen3_cmake_module-eb12c039056a0a8b809b0f34b60532b5665f0397",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-AZVISIQXJje0R4T5eiVl3QJHbkk7z8gvU0x2gjzXWjM="
+    },
+    "patches": {}
+}

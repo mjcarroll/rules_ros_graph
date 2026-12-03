@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-y5XOsM2FesNPnrebpusQrL+X3eG1O6E2kmrKUN1iyuI=",
+    "url": "https://github.com/ros2/examples/archive/74deefcf9d6dead2b977b7e3df0de17ee9609830.tar.gz",
+    "strip_prefix": "examples-74deefcf9d6dead2b977b7e3df0de17ee9609830/rclpy/topics/minimal_publisher",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-4CTNx7PJhpUVlXrDoyF1vWqFcJzUpubx+/4FDO32hRM=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    },
+    "patches": {}
+}

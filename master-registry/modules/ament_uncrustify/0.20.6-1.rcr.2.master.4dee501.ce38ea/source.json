@@ -1,0 +1,14 @@
+{
+    "integrity": "sha256-1wjT5T9lbDkoy9d3r8k7z13rxMhEcH76YRpIaofOw1Q=",
+    "url": "https://github.com/ament/ament_lint/archive/4dee501b460ba7a3107c4dd50c3ae5e90c78b359.tar.gz",
+    "strip_prefix": "ament_lint-4dee501b460ba7a3107c4dd50c3ae5e90c78b359/ament_uncrustify",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-RUn/Z1UkKY+R4AeG7LYROvMsEFgki2I2By8x3XAgbDQ=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    },
+    "patches": {
+        "ament_uncrustify__main__py.patch": "sha256-nPVEpziBqwwsWp8KP8bYfTkf6ByrzJtIPTcKqe5J2/E=",
+        "test__test_pycodestyle__py.patch": "sha256-hzKww1eRycFvDo7E7caG0ZrJCbuS3uEzkZBCvn7CyfU="
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-9pV8pYUt8wUCLH5+ksImggDQTdHFANb194bzZGlhSoA=",
+    "url": "https://github.com/ros-perception/point_cloud_transport/archive/c58985d03fef1ba4f93d0a9da57394694b2e70f8.tar.gz",
+    "strip_prefix": "point_cloud_transport-c58985d03fef1ba4f93d0a9da57394694b2e70f8/point_cloud_transport_py",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-lgFmBrXKi5JnMv77b3i3Kizl6lugr+jFh35nbjyWFYw=",
+        "LICENSE": "sha256-FDB3+fao3lqZ94wsJHKAH7U88kAnfvZhZC8Hm5rN//g="
+    },
+    "patches": {}
+}

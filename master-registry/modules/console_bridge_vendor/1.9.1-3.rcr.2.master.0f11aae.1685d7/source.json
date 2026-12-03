@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-kn3ln9AYdu1jL/Cy9tf6LCD/FmlUT53xVxlFDVEHeUc=",
+    "url": "https://github.com/ros2/console_bridge_vendor/archive/0f11aae914eec0238060cb407d1ae126b0f1c2ad.tar.gz",
+    "strip_prefix": "console_bridge_vendor-0f11aae914eec0238060cb407d1ae126b0f1c2ad",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-aUq2cmTfo/UzgNNpqmj2DeG2h1IKjQDXlSUT2sf0S8k=",
+        "test/BUILD.bazel": "sha256-Es6qLMiLI7OSnYszF6X6LNifsRC4wtYfv9OwB3kjc8Q="
+    },
+    "patches": {}
+}

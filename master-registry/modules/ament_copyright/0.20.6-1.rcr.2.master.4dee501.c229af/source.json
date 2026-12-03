@@ -1,0 +1,14 @@
+{
+    "integrity": "sha256-1wjT5T9lbDkoy9d3r8k7z13rxMhEcH76YRpIaofOw1Q=",
+    "url": "https://github.com/ament/ament_lint/archive/4dee501b460ba7a3107c4dd50c3ae5e90c78b359.tar.gz",
+    "strip_prefix": "ament_lint-4dee501b460ba7a3107c4dd50c3ae5e90c78b359/ament_copyright",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-SvR+OOIMTNob6j2QsKdMgE6L6aOzrHmi480RsfG5T5Q=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    },
+    "patches": {
+        "ament_copyright__crawler__py.patch": "sha256-UFoI3X8e+J29rtd33Yra894kklCBp5M+rAiIg75fGhk=",
+        "ament_copyright__main__py.patch": "sha256-nwIpBuNr8KTgL/4o+GoNXS8DRFoTxnLbBvnNLRRx5WM="
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-BcRoFZxPIENeiwbsrE1Sr0xrujJM+E4eObGCWyOftpk=",
+    "url": "https://github.com/gazebo-release/gz_cmake_vendor/archive/d5604eb6038850f2f22e26687a0ec3ee4d72b08d.tar.gz",
+    "strip_prefix": "gz_cmake_vendor-d5604eb6038850f2f22e26687a0ec3ee4d72b08d",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-RpRxDIVneBa/aX4enZqzEiJMGAwoWe5rlJzcoEmron4="
+    },
+    "patches": {}
+}

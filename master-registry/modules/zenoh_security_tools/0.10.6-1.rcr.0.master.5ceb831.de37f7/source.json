@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-WIDHUJgCFdJmZSXoafN3SytiBYsd6Xa555vu87R4Kbs=",
+    "url": "https://github.com/ros2/rmw_zenoh/archive/5ceb83109d9cdc3c065d2a02ec7f7d07c03dc200.tar.gz",
+    "strip_prefix": "rmw_zenoh-5ceb83109d9cdc3c065d2a02ec7f7d07c03dc200/zenoh_security_tools",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-oAqIF/Z3wLtOGH66uRiHAab8Mx5TsXNPPrU2jzrjhAE=",
+        "LICENSE": "sha256-xx0jnfkXJvxRnG63LTGOxlggYnIysveWIZ6H3PNdCrQ="
+    },
+    "patches": {}
+}

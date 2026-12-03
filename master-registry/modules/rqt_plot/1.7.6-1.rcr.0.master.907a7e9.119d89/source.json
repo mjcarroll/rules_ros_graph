@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-M1n/v6oJWo7uBH1/Z3QouLzJN4oD3doZJu+d74CV4qA=",
+    "url": "https://github.com/ros-visualization/rqt_plot/archive/907a7e9a8260132a136d89c94ab9aea7a31d69f4.tar.gz",
+    "strip_prefix": "rqt_plot-907a7e9a8260132a136d89c94ab9aea7a31d69f4",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-f0Y0eRI0q5Qn5Qo625EY4uvSUjJO5MpJNToFDqBxpqs=",
+        "test/BUILD.bazel": "sha256-ADl6JtwcIYIFo2Ytol23UrKDtqiYFMOZJTZRxTfADNA="
+    },
+    "patches": {
+        "src__rqt_plot__main__py.patch": "sha256-y8h4O86IRNRndnm8H8ZsEIUP6JRtsf/jB2tyCttCASM="
+    }
+}

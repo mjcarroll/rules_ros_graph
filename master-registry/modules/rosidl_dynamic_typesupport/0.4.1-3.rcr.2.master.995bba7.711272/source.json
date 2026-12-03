@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-KZ5UohjYGRL+Oau/Fke8rkfYgW9gHVjiDiX2b7zzaDQ=",
+    "url": "https://github.com/ros2/rosidl_dynamic_typesupport/archive/995bba7f7367f12fd464f8da2401d377343cabc4.tar.gz",
+    "strip_prefix": "rosidl_dynamic_typesupport-995bba7f7367f12fd464f8da2401d377343cabc4",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-DUSfd75AAza0TcDZQlwYR+wqtL7XOfD/P5pwSR1/X2A="
+    },
+    "patches": {}
+}

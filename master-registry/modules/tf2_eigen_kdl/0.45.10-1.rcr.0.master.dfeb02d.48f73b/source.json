@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-g5aFXroUvjabDHKMFVt7WLzWh9RpXzYSbB3T+1ER0CQ=",
+    "url": "https://github.com/ros2/geometry2/archive/dfeb02d5a7051b02cb926b2ceb5fde69225d6819.tar.gz",
+    "strip_prefix": "geometry2-dfeb02d5a7051b02cb926b2ceb5fde69225d6819/tf2_eigen_kdl",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-IBXq8KrwOm/pngNVvMAMyDtpLX8WVJMGTl+j7EzoG34=",
+        "LICENSE": "sha256-Gx5evK1pmSQgP+ztcgWku99PFT00BloZqKThB88eFUs=",
+        "test/BUILD.bazel": "sha256-swsXQfgOYMQS10/370JCpTOFkXe7pluy0gcmtJ8GCAw="
+    },
+    "patches": {}
+}

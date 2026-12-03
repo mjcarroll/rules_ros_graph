@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-NokDbv+S1mj+TlWU4WD9gywGAJc863iQnLcWYBwCDFQ=",
+    "url": "https://github.com/ros2/performance_test_fixture/archive/708f6ff4b89d6d5bacfa1cb4c46c15f1858090df.tar.gz",
+    "strip_prefix": "performance_test_fixture-708f6ff4b89d6d5bacfa1cb4c46c15f1858090df",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-nj2BhhIwFmX9+ltzpId+4f2QoyUnlGR4yRUgFenm99Q=",
+        "test/BUILD.bazel": "sha256-a/wR+5ZY0HrO3LhbH2TqacE+dBSF0M/zokdhPOaEs4Q="
+    },
+    "patches": {}
+}

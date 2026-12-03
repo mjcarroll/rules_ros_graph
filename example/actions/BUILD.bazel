@@ -1,0 +1,24 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+load("//ros_graph:defs.bzl", "nodl_cc_library", "ros_graph", "ros_node")
+
+[nodl_cc_library(
+    name = n + "_base",
+    nodl = n + ".nodl.yaml",
+    deps = ["@example_interfaces//:cc", "@rclcpp_action//:rclcpp_action_library"],
+) for n in ["server", "client"]]
+
+[cc_binary(name = n, srcs = [n + ".cpp"], deps = [":" + n + "_base"]) for n in ["server", "client"]]
+
+[ros_node(name = n + "_node", binary = ":" + n, nodl = n + ".nodl.yaml") for n in ["server", "client"]]
+
+ros_graph(
+    name = "graph",
+    nodes = {"/demo/server": ":server_node", "/demo/client": ":client_node"},
+)
+
+# Broken on purpose: a client with no server.
+ros_graph(
+    name = "no_server",
+    nodes = {"/demo/client": ":client_node"},
+    tags = ["manual"],
+)

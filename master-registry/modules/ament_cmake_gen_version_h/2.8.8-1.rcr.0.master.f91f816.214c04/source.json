@@ -1,0 +1,15 @@
+{
+    "integrity": "sha256-NTAPW8m4IpWW+jzHKHN417mpzPo77Ah5PZjlPsKSkH4=",
+    "url": "https://github.com/ament/ament_cmake/archive/f91f816a51ad3c048d81b4115eece44c5a063137.tar.gz",
+    "strip_prefix": "ament_cmake-f91f816a51ad3c048d81b4115eece44c5a063137/ament_cmake_gen_version_h",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-qrCmCAGYBliDsDGGGuOi6ZglY86AM68aScqFLWoCoPE=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "cmake/BUILD.bazel": "sha256-ouQkGM5xenCANK66X/iVdnEXON47ECQTxyeQ5mgl39k=",
+        "defs.bzl": "sha256-YBxO/C7/B697q/5A+A+Ea7+O1zyWMAT4Nrk8ab60Rdw=",
+        "test/BUILD.bazel": "sha256-PKU/GnjFLXy/xd27oHjcxi+wtdUTXoDBpp/ouHUGeHk=",
+        "version.h.in": "sha256-KKhxMBL3JB/t6xU13vY6IFOxfEQPvo0xCBNyrLYwaE4="
+    },
+    "patches": {}
+}

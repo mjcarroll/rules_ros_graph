@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-SUL12mKHlR61VLD0WTgn9daNqiQhjS9iGNHaVfEHn2s=",
+    "url": "https://github.com/ros-perception/laser_geometry/archive/05ced0718b8380d476fd7ad0787a4aeab0f8dc71.tar.gz",
+    "strip_prefix": "laser_geometry-05ced0718b8380d476fd7ad0787a4aeab0f8dc71",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-v1UNP9XGludTJ0h72PgTWPmCxLJFVYXke6jom3mjte4=",
+        "test/BUILD.bazel": "sha256-8E62TjzAqMc/XtZsEHtFwkgpsKaylPlUeeMPHuI8rUM="
+    },
+    "patches": {}
+}

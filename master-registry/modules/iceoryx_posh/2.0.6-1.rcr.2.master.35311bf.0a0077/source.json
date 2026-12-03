@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-/RracIEFBXSBkA2rZhNfwkbxTp2KNxgY+hULP3pzQrg=",
+    "url": "https://github.com/eclipse-iceoryx/iceoryx/archive/35311bfe5338392d65b18f148de70b803f6fc48e.tar.gz",
+    "strip_prefix": "iceoryx-35311bfe5338392d65b18f148de70b803f6fc48e/iceoryx_posh",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-eM/iOrNoXg+9uctGokUt1jPgDgSkynwHhr4On96pcho="
+    },
+    "patches": {}
+}

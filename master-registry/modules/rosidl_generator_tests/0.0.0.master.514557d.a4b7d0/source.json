@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-M+n2hIbnCqzOTjTgWGD3v/fIFmQKu/vWvyifPexRcIQ=",
+    "url": "https://github.com/ros2/rosidl/archive/514557da9136381fdab232ff5eb274b389334860.tar.gz",
+    "strip_prefix": "rosidl-514557da9136381fdab232ff5eb274b389334860/rosidl_generator_tests",
+    "overlay": {
+        "BUILD.bazel": "sha256-QsILQkhLiYo2t2Lx5RIjVQndBsdmm++fRwVgg0fuDf8=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "action/BUILD.bazel": "sha256-R1VdjHu6yBLZojOJ7TeLbrwAEHw6y16Ru3ITWhqS0VM=",
+        "msg/BUILD.bazel": "sha256-q9YmhRPEHAGSKhmqC+CDO0DkQuRniFj6nakBvEW85tg=",
+        "srv/BUILD.bazel": "sha256-YZCLP39CrUBU/dLsQP1L2JJ4EBoSZ9lB/t2fVTKIxUA="
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "integrity": "sha256-Ye7vYJr3OYTzsfmLuodjvv1qMea48bqmFjD4xjM8zKE=",
+    "url": "https://github.com/ros2-rust/rosidl_rust/archive/19d57818dab3b51e418c0893b70b3a1a8b64c495.tar.gz",
+    "strip_prefix": "rosidl_rust-19d57818dab3b51e418c0893b70b3a1a8b64c495/rosidl_generator_rs",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-qNCa+4UKMPNnJeb2Jj5aSWtmlf3T+KHrp795rfwGiY4=",
+        "LICENSE": "sha256-xx0jnfkXJvxRnG63LTGOxlggYnIysveWIZ6H3PNdCrQ=",
+        "aspects.bzl": "sha256-WNY0ZWyznQk9wm2PjEEFLajc9jDTc3yv6RH4V8f/5X0=",
+        "defs.bzl": "sha256-T0gXoCbKyqrirqQTmEmXFeWWVqf0BC4sw+H/Ez09J1g=",
+        "types.bzl": "sha256-evtPVVz7OWT9V9xGgOAj/OXafpUQWe8Yp+wDRFzOuBk="
+    },
+    "patches": {}
+}

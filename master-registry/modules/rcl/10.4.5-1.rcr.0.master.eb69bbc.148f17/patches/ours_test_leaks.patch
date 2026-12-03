@@ -1,0 +1,139 @@
+diff --git a/test/rcl/allocator_testing_utils.h b/test/rcl/allocator_testing_utils.h
+index f3a0d7f..e909d4f 100644
+--- a/test/rcl/allocator_testing_utils.h
++++ b/test/rcl/allocator_testing_utils.h
+@@ -49,11 +49,10 @@ failing_realloc(void * pointer, size_t size, void * state)
+ }
+ 
+ void
+-failing_free(void * pointer, void * state)
++failing_free(void * pointer, void * /* state */)
+ {
+-  if (((__failing_allocator_state *)state)->is_failing) {
+-    return;
+-  }
++  // Everything this allocator hands out comes from the default allocator, and freeing it cannot
++  // fail, so always release it. Skipping the free while "failing" leaks that memory.
+   rcutils_get_default_allocator().deallocate(pointer, rcutils_get_default_allocator().state);
+ }
+ 
+diff --git a/test/rcl/test_events.cpp b/test/rcl/test_events.cpp
+index c7d8e5b..2bba8a3 100644
+--- a/test/rcl/test_events.cpp
++++ b/test/rcl/test_events.cpp
+@@ -671,6 +671,7 @@ TEST_P(TestEventFixture, test_pubsub_incompatible_qos)
+   OSRF_TESTING_TOOLS_CPP_SCOPE_EXIT(
+   {
+     tear_down_publisher_subscription_events();
++    tear_down_publisher_subscription();
+   });
+ 
+   WaitConditionPredicate events_ready = [](
+diff --git a/test/rcl/test_network_flow_endpoints.cpp b/test/rcl/test_network_flow_endpoints.cpp
+index 5c6d2d8..322603c 100644
+--- a/test/rcl/test_network_flow_endpoints.cpp
++++ b/test/rcl/test_network_flow_endpoints.cpp
+@@ -255,8 +255,6 @@ TEST_F(TestPublisherNetworkFlowEndpoints, test_publisher_get_network_flow_endpoi
+   bool pub_2_is_valid = rcl_publisher_is_valid(&this->publisher_2);
+   rcl_reset_error();
+   if (pub_2_is_valid) {
+-    rcl_network_flow_endpoint_array_t network_flow_endpoint_array_2 =
+-      rcl_get_zero_initialized_network_flow_endpoint_array();
+     ret_2 = rcl_publisher_get_network_flow_endpoints(
+       &this->publisher_2, &allocator, &network_flow_endpoint_array_2);
+     EXPECT_TRUE(ret_2 == RCL_RET_OK || ret_2 == RCL_RET_UNSUPPORTED);
+@@ -356,8 +354,6 @@ TEST_F(TestSubscriptionNetworkFlowEndpoints, test_subscription_get_network_flow_
+   rcl_network_flow_endpoint_array_t network_flow_endpoint_array_2 =
+     rcl_get_zero_initialized_network_flow_endpoint_array();
+   if (rcl_subscription_is_valid(&this->subscription_2)) {
+-    rcl_network_flow_endpoint_array_t network_flow_endpoint_array_2 =
+-      rcl_get_zero_initialized_network_flow_endpoint_array();
+     ret_2 = rcl_subscription_get_network_flow_endpoints(
+       &this->subscription_2, &allocator, &network_flow_endpoint_array_2);
+     EXPECT_TRUE(ret_2 == RCL_RET_OK || ret_2 == RCL_RET_UNSUPPORTED);
+@@ -391,11 +387,15 @@ TEST_F(TestSubscriptionNetworkFlowEndpoints, test_subscription_get_network_flow_
+           strcmp_ret);
+       }
+     }
+-
+-    // Release resources
+-    rcl_network_flow_endpoint_array_fini(&network_flow_endpoint_array_1);
+-    rcl_network_flow_endpoint_array_fini(&network_flow_endpoint_array_2);
+   } else {
+     rcl_reset_error();
+   }
++
++  // Release resources
++  if (RCL_RET_OK == ret_1) {
++    EXPECT_EQ(RCL_RET_OK, rcl_network_flow_endpoint_array_fini(&network_flow_endpoint_array_1));
++  }
++  if (RCL_RET_OK == ret_2) {
++    EXPECT_EQ(RCL_RET_OK, rcl_network_flow_endpoint_array_fini(&network_flow_endpoint_array_2));
++  }
+ }
+diff --git a/test/rcl/test_publisher.cpp b/test/rcl/test_publisher.cpp
+index 1962167..c68acd2 100644
+--- a/test/rcl/test_publisher.cpp
++++ b/test/rcl/test_publisher.cpp
+@@ -927,7 +927,7 @@ TEST_F(TestPublisherFixture, test_mocks_fail_publisher_init) {
+   }
+   {
+     // Internal failure when fini rcutils_string_map returns error, targets substitution_map fini
+-    auto mock = mocking_utils::patch_and_return(
++    auto mock = mocking_utils::inject_on_return(
+       "lib:rcl", rcutils_string_map_fini, RCUTILS_RET_ERROR);
+     ret = rcl_publisher_init(&publisher, this->node_ptr, ts, topic_name, &publisher_options);
+     EXPECT_EQ(RCL_RET_ERROR, ret) << rcl_get_error_string().str;
+@@ -966,7 +966,7 @@ TEST_F(TestPublisherFixture, test_mock_publisher_fini_fail) {
+   ASSERT_EQ(RCL_RET_OK, ret) << rcl_get_error_string().str;
+ 
+   // Internal rmw failure destroying publisher
+-  auto mock = mocking_utils::patch_and_return("lib:rcl", rmw_destroy_publisher, RMW_RET_ERROR);
++  auto mock = mocking_utils::inject_on_return("lib:rcl", rmw_destroy_publisher, RMW_RET_ERROR);
+   ret = rcl_publisher_fini(&publisher, this->node_ptr);
+   EXPECT_EQ(RCL_RET_ERROR, ret) << rcl_get_error_string().str;
+   rcl_reset_error();
+diff --git a/test/rcl/test_service_event_publisher.cpp b/test/rcl/test_service_event_publisher.cpp
+index e39a6c6..199d5c4 100644
+--- a/test/rcl/test_service_event_publisher.cpp
++++ b/test/rcl/test_service_event_publisher.cpp
+@@ -118,6 +118,7 @@ TEST_F(TestServiceEventPublisherFixture, test_service_event_publisher_nominal)
+ 
+   test_msgs__srv__BasicTypes_Request client_request;
+   test_msgs__srv__BasicTypes_Request__init(&client_request);
++  OSRF_TESTING_TOOLS_CPP_SCOPE_EXIT({test_msgs__srv__BasicTypes_Request__fini(&client_request);});
+ 
+   client_request.bool_value = false;
+   client_request.uint8_value = 1;
+diff --git a/test/rcl/test_type_description_conversions.cpp b/test/rcl/test_type_description_conversions.cpp
+index 8b9ccb3..32b7e36 100644
+--- a/test/rcl/test_type_description_conversions.cpp
++++ b/test/rcl/test_type_description_conversions.cpp
+@@ -100,6 +100,7 @@ TEST(TestTypeDescriptionConversions, actually_empty_sources_ok) {
+   const auto * sources = ts->get_type_description_sources_func(ts);
+   auto * msg = rcl_convert_type_source_sequence_runtime_to_msg(sources);
+   ASSERT_NE(nullptr, msg);
++  type_description_interfaces__msg__TypeSource__Sequence__destroy(msg);
+ }
+ 
+ TEST(TestTypeDescriptionConversions, type_source_sequence_invalid_input) {
+diff --git a/test/rcl/test_type_hash.cpp b/test/rcl/test_type_hash.cpp
+index b7a0c97..eac96c7 100644
+--- a/test/rcl/test_type_hash.cpp
++++ b/test/rcl/test_type_hash.cpp
+@@ -106,6 +106,8 @@ TEST(TestTypeVersionHash, field_type_from_install) {
+   ASSERT_EQ(direct_hash.version, validation_hash->version);
+   ASSERT_EQ(0, memcmp(direct_hash.value, hash_from_repr.value, ROSIDL_TYPE_HASH_SIZE));
+   ASSERT_EQ(0, memcmp(direct_hash.value, validation_hash->value, ROSIDL_TYPE_HASH_SIZE));
++
++  type_description_interfaces__msg__TypeDescription__destroy(td_msg);
+ }
+ 
+ 
+@@ -226,4 +228,6 @@ TEST(TestTypeVersionHash, nested_real_type) {
+   ASSERT_EQ(direct_hash.version, validation_hash.version);
+   ASSERT_EQ(0, memcmp(direct_hash.value, hash_from_repr.value, ROSIDL_TYPE_HASH_SIZE));
+   ASSERT_EQ(0, memcmp(direct_hash.value, validation_hash.value, ROSIDL_TYPE_HASH_SIZE));
++
++  type_description_interfaces__msg__TypeDescription__destroy(td_msg);
+ }

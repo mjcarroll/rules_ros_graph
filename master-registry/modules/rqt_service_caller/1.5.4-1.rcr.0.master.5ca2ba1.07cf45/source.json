@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-bVU6PcEUFC64eP/CwUE+sqe+TgpMqGJn3JRPmVWKcbU=",
+    "url": "https://github.com/ros-visualization/rqt_service_caller/archive/5ca2ba148199a5916260f4479947b0c9006e8a74.tar.gz",
+    "strip_prefix": "rqt_service_caller-5ca2ba148199a5916260f4479947b0c9006e8a74",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-mc6xm8FYNNT5jWPf5LyOkiGKuoabzGyeOYfC4fPSwu8="
+    },
+    "patches": {}
+}

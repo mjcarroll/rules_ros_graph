@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-704T6AA82bWSpDSfbL7gmjGl3npdGifGbDOwUI47uMA=",
+    "url": "https://github.com/ros2/example_interfaces/archive/f2bfdf89fa462b8947b18bd92d655923233e3c19.tar.gz",
+    "strip_prefix": "example_interfaces-f2bfdf89fa462b8947b18bd92d655923233e3c19",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-ReM++NjxdttqA416B/dVb8PSeoS/PWwtn5g31fV4Ces=",
+        "action/BUILD.bazel": "sha256-gnjiIt0VvVG7hw3cP2SHmlr+V2CKqkP9ci+LpoBzLJg=",
+        "msg/BUILD.bazel": "sha256-d1R2838uiCQNNNEb8AeRvCXiltDcMbkpJUROPbpLgoI=",
+        "srv/BUILD.bazel": "sha256-WKBDUkewfqQjzlTxbk0ibdoqv5MT4MC5zg6Y4BHLbY8="
+    },
+    "patches": {}
+}

@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-ZPToVf8hVKqlftqLLnqQBr0nQjM/S18fOVb6g83oG5Q=",
+    "url": "https://github.com/ros2/urdf/archive/aefd9a0990281a321b52da063fa83ded3ecd840a.tar.gz",
+    "strip_prefix": "urdf-aefd9a0990281a321b52da063fa83ded3ecd840a/urdf",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-5WygnJr14Ft/swjhjSsh9q7cvnf/oqeN5Liqn1ArqRE=",
+        "LICENSE": "sha256-MBGr+cN1ni+/O7Pl+6iZl9LtigHtP31NN+hRDPn7850=",
+        "test/BUILD.bazel": "sha256-QlfRlsi2jqRVtK565BC/wCaYHqygRT090dtFInu36hs="
+    },
+    "patches": {}
+}

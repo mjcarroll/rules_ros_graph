@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-531a4LHZNd/zXeTkjjqfD6LkyeHa+c1YlZAdYLV7QMA=",
+    "url": "https://github.com/ros-visualization/rqt_py_console/archive/6a151eab13aa2474832fd52e0e577d2b71490b9b.tar.gz",
+    "strip_prefix": "rqt_py_console-6a151eab13aa2474832fd52e0e577d2b71490b9b",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-exBEuL6sl2iLhsxMQ3SH8Fp5/OtEB35CtxKjlAoXp4Q="
+    },
+    "patches": {}
+}

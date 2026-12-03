@@ -1,0 +1,20 @@
+{
+    "integrity": "sha256-am/r0hM+mtffSb+wOQX9+snmtqe1ewiJx0dTMP2T7gE=",
+    "url": "https://github.com/ros2/rcutils/archive/ebcac1f7ad89d0c2f9f92697e0bcdb629be8cf7e.tar.gz",
+    "strip_prefix": "rcutils-ebcac1f7ad89d0c2f9f92697e0bcdb629be8cf7e",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-oY+MJjqrElMTft/LWL3OYtpC1ExSWzM8ULK8f6tSaZY=",
+        "include/rcutils/runfiles.h": "sha256-MAa3qQUADk1JVGZ8n5N0bp/aRP+ko4so3tNJgFFPePg=",
+        "memory_tools_wrapper_script.sh": "sha256-ThsX7yWett4FtSg1V0tgbnFvgALQ6p7rnEbKZzzYGOQ=",
+        "src/runfiles.c": "sha256-ptISDACRYACpssUyCW9BPjKkVsmhbYznTB5mRlmkyYI=",
+        "test/locate_test_assets.h": "sha256-xm3tB/I+9VgV9CwPVDT2dP+r0BJpFuezPgkze0Z+J/I=",
+        "tests.bzl": "sha256-YBOVf+xES1HeDebaUCgCfbSAI2+TV2z5rz4n64tf+wg="
+    },
+    "patches": {
+        "test__test_filesystem__cpp.patch": "sha256-qTGQZBaynJ3iS1/5NvT7ez3PQcLzh8zYxdgmwYbPqDE=",
+        "test__test_logging_custom_env__cpp.patch": "sha256-y0Syk1EOZC5GooY/yZrKeZUMtEpy+oqHp4cpBJKDnq8=",
+        "test__test_logging_output_format__py.patch": "sha256-tgn7/NqEL1vmOLMvG7r4O24JWXSL7TyHwd6541bQOKM=",
+        "test__test_process__cpp.patch": "sha256-QfN/USPLVK26hvNw5C1PbOSAkpcZT6l6R0HeiRjEe/Y="
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-z5xqDRbg7ZAP0lInkiMC2RmLOL0P8VuwtF3PdqOPaB4=",
+    "url": "https://github.com/ros-visualization/qt_gui_core/archive/8a7b9b6007f41d7549df24f69a55e9619fae8b9a.tar.gz",
+    "strip_prefix": "qt_gui_core-8a7b9b6007f41d7549df24f69a55e9619fae8b9a/qt_dotgraph",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-5DwSTm43mhNIe8Z2TkoLkJamGhCavNr16jPodRtnx1w=",
+        "LICENSE": "sha256-B5DkfXhzZxcYwFepw7mqjWH8RgyZkqwhD1uBfW6ljRE=",
+        "test/BUILD.bazel": "sha256-bK+QyxkRas7lMKFb2/cRYb77gwKm/TTyDhaNnIaQMAg="
+    },
+    "patches": {}
+}

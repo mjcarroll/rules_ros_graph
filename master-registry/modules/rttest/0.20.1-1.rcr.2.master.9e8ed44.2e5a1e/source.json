@@ -1,0 +1,14 @@
+{
+    "integrity": "sha256-sK0zZVY0+jvmE8BMj4ksla3CNVg5leGZrU9hxLfqf+g=",
+    "url": "https://github.com/ros2/realtime_support/archive/9e8ed440c088e619f83cbc6deefb70046a532226.tar.gz",
+    "strip_prefix": "realtime_support-9e8ed440c088e619f83cbc6deefb70046a532226/rttest",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-F9gt25UfG8EEtI7Da6I/ugXZsPEzDOTsfPYi512ffdw=",
+        "test/BUILD.bazel": "sha256-dBz5RC9mCuu1E7+NaXWtWStLFyRlQDFjoiUP2IdTfmU="
+    },
+    "patches": {
+        "include__rttest__rttest__h.patch": "sha256-lKFmONPeSyENG6GFdzDjEq5yEjcfxpixyG4xhjT8Rcc=",
+        "src__rttest__cpp.patch": "sha256-I2yV43EZKeo9VzHf3mmn44DVQGFujOn1KCakPTGu5HE="
+    }
+}

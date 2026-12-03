@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-Nrotd2kdC6WaIKC524bZnv+QTktsQaGPPEBqMp6juoY=",
+    "url": "https://github.com/ros2/rmw_dds_common/archive/5368692c546524075feb4945a005a42356bda9f8.tar.gz",
+    "strip_prefix": "rmw_dds_common-5368692c546524075feb4945a005a42356bda9f8/rmw_dds_common",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-fRw7viTQ/guZwdrqWSb38AaUf6P0xIbfrGVTPp64ZMM=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "msg/BUILD.bazel": "sha256-D9qrY+YVlW+7unrOZUVJ5UsQ0G04VoGBEoStkkCb8zs=",
+        "test/BUILD.bazel": "sha256-dmY5q4LgMJHFabpzMnv4XvyFMnOleSzJ87fJA7vQoLc="
+    },
+    "patches": {}
+}

@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-uG3W2D2gjYESsD+VygsHB5iPucVxmavIDUkqy2bXSGI=",
+    "url": "https://github.com/gazebo-release/gz_utils_vendor/archive/4f2a41db8022252abeb0c492f1353ddbb698ebac.tar.gz",
+    "strip_prefix": "gz_utils_vendor-4f2a41db8022252abeb0c492f1353ddbb698ebac",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-x6wGOKsJiqqbtj+S0z8Mnmcl8APNv3KlO0awFDPhB9E="
+    },
+    "patches": {}
+}

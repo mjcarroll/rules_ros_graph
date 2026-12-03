@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-RKf0Bo1sKukw1lHp+768UPcUDTpOr9Cxro8tNmOD8GU=",
+    "url": "https://github.com/ros-planning/navigation_msgs/archive/b8bdf35aea0c9aaee34147223d06617f1db248b7.tar.gz",
+    "strip_prefix": "navigation_msgs-b8bdf35aea0c9aaee34147223d06617f1db248b7/map_msgs",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-x5J/vjRHHNw279zdUc3NNqocLbdcu0N+dC0ZZ3dWtxQ=",
+        "LICENSE": "sha256-WpPVgx4Sl6sQ/mQ+GmMeg745KJbaFO4pUShaeQEt9p0=",
+        "msg/BUILD.bazel": "sha256-nNp+DTE6R3C4VUEoaq8FBezwJ0c3Fp5sRIcmOPQukdw=",
+        "srv/BUILD.bazel": "sha256-RBkjYvGPrZwsY9NHTvbtdnD/qyISl74m9kQ0DubH5Y8="
+    },
+    "patches": {}
+}

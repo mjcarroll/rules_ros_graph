@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-pjeUUDLA5t5+MPXDkm6uwb2LlMDTq/iWsP+60mzh/xg=",
+    "url": "https://github.com/ros-visualization/rqt_console/archive/790d75e2bd5a068384c8bab74f211883f040277c.tar.gz",
+    "strip_prefix": "rqt_console-790d75e2bd5a068384c8bab74f211883f040277c",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-XAVeVIeG5J+Cgpl2mw3mvb4Kw4EXfERUUenQcEC7fpM="
+    },
+    "patches": {}
+}

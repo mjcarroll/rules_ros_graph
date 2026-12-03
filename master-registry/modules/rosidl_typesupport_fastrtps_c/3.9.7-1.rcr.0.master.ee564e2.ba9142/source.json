@@ -1,0 +1,18 @@
+{
+    "integrity": "sha256-MHyh+HD4IdUw+tXH1GxY4Ag9tO+tueom6rUqD/KtY34=",
+    "url": "https://github.com/ros2/rosidl_typesupport_fastrtps/archive/ee564e2c533278df701f558d432ed2b2d06b0f5e.tar.gz",
+    "strip_prefix": "rosidl_typesupport_fastrtps-ee564e2c533278df701f558d432ed2b2d06b0f5e/rosidl_typesupport_fastrtps_c",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-g8k4CdpG1JN4B6jMuIhqprs6MqSa5B5LOjZxXP7aHCo=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "aspects.bzl": "sha256-zX+SvIQjXGTvmK3buwGmfaVRSIG3jmd7EU2//lramuo=",
+        "defs.bzl": "sha256-gQmv2xWclItsXkTKh6hihUE3/bam8vtI2tC5VK0GuMc=",
+        "test/BUILD.bazel": "sha256-ltm4OVXnvbkzZvKTyIlMpmJqrmwTp0rb8W5LJL4OQgg=",
+        "test/msg/BUILD.bazel": "sha256-bJIew0aL+wsr/o8ETZUOiiaRkplqFIcu61ZdopNvmqU=",
+        "types.bzl": "sha256-wwqZ2uJNcjHplqcQfiZe2MilspM9cGuRIQcZh5l2aQs="
+    },
+    "patches": {
+        "test__test_cli_extension__py.patch": "sha256-WELZMM6x98Emm5qGF2PVa+DfmU6fS5VBEueCcYO8lCk="
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-dJ0yHUx/AOvrnwerZp19cGf+H0MuKLABaiYPaxhA83E=",
+    "url": "https://github.com/ros2/libyaml_vendor/archive/5699369b6f36440f04e5adf34d8ec69451babf0a.tar.gz",
+    "strip_prefix": "libyaml_vendor-5699369b6f36440f04e5adf34d8ec69451babf0a",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-dK0fxiYKOzf2VgNtkPHkUv5lgTYUxqWCsTvmmy2fPOk=",
+        "test/BUILD.bazel": "sha256-jq6zCbKjWybcqifdFBJAoO4lv/AnSbyN4NZoNjRpVi4="
+    },
+    "patches": {}
+}

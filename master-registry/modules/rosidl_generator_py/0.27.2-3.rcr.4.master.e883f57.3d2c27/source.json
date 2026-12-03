@@ -1,0 +1,25 @@
+{
+    "integrity": "sha256-ke6q1zUsffiW5XbbaMc7gifvKilxxu0qPaX3sTXXQBg=",
+    "url": "https://github.com/ros2/rosidl_python/archive/e883f5714bfce7af2b77c7d4982cb6ddd11d6a34.tar.gz",
+    "strip_prefix": "rosidl_python-e883f5714bfce7af2b77c7d4982cb6ddd11d6a34/rosidl_generator_py",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-hzrtH/y1pGYxz5YGtcr+WlW2ZixkKso4Kn8cjhqg8Xc=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "aspects.bzl": "sha256-m8vniSE/Gly/Yan7LmQ+GcZQb6LChqGnwiJp/+2BOmI=",
+        "defs.bzl": "sha256-54uD/DowUQGN3yYbASTS4R8fsulPYXhQTQLhVwbpU5M=",
+        "msg/BUILD.bazel": "sha256-ezLaQX/1sT5UMgTrYVYgwPa9fvAfG7vPC1Bmnbpzoso=",
+        "sitecustomize.py": "sha256-HmGmWliQ11qs/h/xB7ceI+d30zeS4IsQCTpasuYDhuU=",
+        "test/BUILD.bazel": "sha256-UHnScH8xfCiu1akbsT6tYRTrQnE6+Rfa47yIx19LU5Q=",
+        "types.bzl": "sha256-q6Zibio94EX9SKq8Wz/3cz21APe4sIbYsBYVj/AnJR0="
+    },
+    "patches": {
+        "resource___action__py__em.patch": "sha256-cfitCoaYDojPloHar1iUHwURDI/cv913I8LNwV1DJ+g=",
+        "resource___msg__py__em.patch": "sha256-F1v73sn1np+fy4JNOCT6i8y2AW3xIaiT0bTget8QyNo=",
+        "resource___srv__py__em.patch": "sha256-NBZirpu78x7WIZk5AxwPkcL2r94V9bvKoTZ2ecmB5bs=",
+        "rosidl_generator_py__generate_py_impl__py.patch": "sha256-OjlPwvAHqnJhV5lH0kkmevRtqQtCD3CsNZEGrY+/j0k=",
+        "rosidl_generator_py__import_type_support_impl__py.patch": "sha256-lB2rzuoUCmI61oVB51l2bHKQlfykIHEKfGeXwKhZY5o=",
+        "test__test_cli_extension__py.patch": "sha256-+l0QJ7/d1MDhnWBI5yaj/bZoUjNNzy60MPc8hEmKfG4=",
+        "ours_test_round_trip_per_message_typesupport.patch": "sha256-3skK6r05HM4RqHpWzHSOP3VULy9yFMfcgNlQ/O3IxOk="
+    }
+}

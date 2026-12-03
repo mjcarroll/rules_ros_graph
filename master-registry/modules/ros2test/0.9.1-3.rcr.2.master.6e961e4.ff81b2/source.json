@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-01qzlbTbYADcQJJlXIVLyZ88av5XgrvRMF05GkcaXOQ=",
+    "url": "https://github.com/ros2/ros_testing/archive/6e961e48036c74f41607c3d10fc741afa918125c.tar.gz",
+    "strip_prefix": "ros_testing-6e961e48036c74f41607c3d10fc741afa918125c/ros2test",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-semqzweDkGUlz1L4UtrRtrlUiJpE//sE8+9I6ZsL26Q=",
+        "LICENSE": "sha256-xx0jnfkXJvxRnG63LTGOxlggYnIysveWIZ6H3PNdCrQ="
+    },
+    "patches": {}
+}

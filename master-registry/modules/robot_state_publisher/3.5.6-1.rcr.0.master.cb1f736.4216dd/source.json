@@ -1,0 +1,20 @@
+{
+    "integrity": "sha256-QBCIiAr/nvcxFXi6YBxpO/O1tSXHKs7fttxR53zO2ec=",
+    "url": "https://github.com/ros/robot_state_publisher/archive/cb1f73640b81a05fa17f1a0121dee1faebc37293.tar.gz",
+    "strip_prefix": "robot_state_publisher-cb1f73640b81a05fa17f1a0121dee1faebc37293",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-XHirbdFTED0/h+qsLKYxVHpf1dzBPx7lI//40w9TSWo=",
+        "launch/BUILD.bazel": "sha256-qyPR4HLtx9yRqQU3cPIkItrTVurxUlT3gKTu05nEtKg=",
+        "test/BUILD.bazel": "sha256-4HNoP94l+KLdZV6cHKsUPAiGmgyDqJ3QJE0nZHT8Clw="
+    },
+    "patches": {
+        "package__xml.patch": "sha256-RaO4fwAArZkiFH/jalnqOOEEIeCLtsBpxk2OEGE38Zk=",
+        "test__change_mimic_joint-launch__py.patch": "sha256-5WS9TzZcvEFAMdc913pQkIxKzkoV19wjuTT+ZzjVoao=",
+        "test__two_links_change_fixed_joint-launch__py.patch": "sha256-3TWO4xyFxNO+g7Mqw8zyVuq1uS21beyS03DGt+RuCU0=",
+        "test__two_links_fixed_joint-launch__py.patch": "sha256-0mISfAZO4WAJSFvAacVl1AzkfnEgDFBpLUTtikMhtgU=",
+        "test__two_links_fixed_joint_prefix-launch__py.patch": "sha256-YW8u6tBW2hoWwm9IIo87ZtNQmrNtSKpubDXfM5BmdA0=",
+        "test__two_links_moving_joint-launch__py.patch": "sha256-csHIybAaxz3U9Sr6KaMGc4VVkD1EM62sJomPELXeZjw=",
+        "test__use_robot_description_topic-launch__py.patch": "sha256-RU5JTsmT0vUIwieN1X50BTyWq0UkfNsx1xkGqRZ2Lcc="
+    }
+}

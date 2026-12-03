@@ -1,0 +1,15 @@
+{
+    "integrity": "sha256-xodbjb7S8mem2bOk/NYOyGG8W7yqHBryHKWDLYj1t50=",
+    "url": "https://github.com/ros2/ros2_tracing/archive/4c84a5e340ea03059f569c4ce786d21417e5e017.tar.gz",
+    "strip_prefix": "ros2_tracing-4c84a5e340ea03059f569c4ce786d21417e5e017/lttngpy",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-KWdXgTOGMd4Oev8u3JYPs/qXSi0I+PUPeJEEAx+Zdr0=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    },
+    "patches": {
+        "lttngpy__impl__py.patch": "sha256-S007J99EwihrzA4urWeqH275x8UoyV9btcJwkv9G3LY=",
+        "src__lttngpy__event__cpp.patch": "sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
+        "src__lttngpy__session__cpp.patch": "sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+    }
+}

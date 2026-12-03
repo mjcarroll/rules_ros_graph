@@ -1,0 +1,14 @@
+load("@rcr_lint//:defs.bzl", "ament_lint_files")
+load("@rosidl_default_generators//:defs.bzl", "ros_service")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["ConfigLogger.srv"])
+
+ros_service(
+    name = "ConfigLogger",
+    src = "ConfigLogger.srv",
+    deps = [],
+)
+
+ament_lint_files(exclude = [])

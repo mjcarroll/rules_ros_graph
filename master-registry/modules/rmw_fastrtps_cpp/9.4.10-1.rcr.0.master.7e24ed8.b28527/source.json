@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-Bzb4mQk0VZG6W1EB7psob1D98ka7iMccs3CO/2czFs0=",
+    "url": "https://github.com/ros2/rmw_fastrtps/archive/7e24ed811d0bab03663e6f7e460ee163c8ecd4cf.tar.gz",
+    "strip_prefix": "rmw_fastrtps-7e24ed811d0bab03663e6f7e460ee163c8ecd4cf/rmw_fastrtps_cpp",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-IPb6NipUpSaeyBstz6kBHzvpgl4a4d40K31999Ac7rs=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "test/BUILD.bazel": "sha256-j2Ka/jxSdsCFkmFiqnXTZP4eeS6t5CEjUYCh4F3EbNY="
+    },
+    "patches": {}
+}

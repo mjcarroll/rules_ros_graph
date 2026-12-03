@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-bvS8CEKv329bssKvUT9FMB7DKqz83e4hSaEqingyXIQ=",
+    "url": "https://github.com/ament/googletest/archive/96158b523ea38be73ed072eed7454ba4a948b8e9.tar.gz",
+    "strip_prefix": "googletest-96158b523ea38be73ed072eed7454ba4a948b8e9/googlemock",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-zG6uTq3pk4Sb6ijOwmZt4RT1oaY+6scoslvAb4uDMbk=",
+        "LICENSE": "sha256-lwLefkEXqOKyDa+rEf/aWMGYrt4GZAZJa+9nDUCiITg="
+    },
+    "patches": {
+        "test__BUILD__bazel.patch": "sha256-XonwjdvmXzmgp9cOHqtU/ZyNh1+JjIzOiivVmoTL9SA="
+    }
+}

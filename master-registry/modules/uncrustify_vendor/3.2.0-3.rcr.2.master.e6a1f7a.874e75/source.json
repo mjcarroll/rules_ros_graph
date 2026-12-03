@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-JTcfKartCpYfDzTs/RbL0dTbAvgnigMdGhxTIxBM93k=",
+    "url": "https://github.com/ament/uncrustify_vendor/archive/e6a1f7a4c04116bc60970d3685b62832ff1b1804.tar.gz",
+    "strip_prefix": "uncrustify_vendor-e6a1f7a4c04116bc60970d3685b62832ff1b1804",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-xmUUuJuuv//LaPTaE7/DqdRh+VHAb2yewHKJrBCv9zQ="
+    },
+    "patches": {}
+}

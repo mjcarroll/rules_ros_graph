@@ -1,0 +1,8 @@
+{
+    "integrity": "sha256-pVqyqXhh0GLYQEaM0PPihF0BGKje5HlSqvrAfHfBcFA=",
+    "url": "https://github.com/osrf/osrf_testing_tools_cpp/archive/d1db474242c96ce3088a4b6eb2a07f73928bf0be.tar.gz",
+    "strip_prefix": "osrf_testing_tools_cpp-d1db474242c96ce3088a4b6eb2a07f73928bf0be/test_osrf_testing_tools_cpp",
+    "overlay": {
+        "BUILD.bazel": "sha256-HtcJYWv6zIXkvp/puObYuW20ldR823/t7gZ+N1JxwWA="
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-79XD9CNkUVgwzN5pDAz3PPSZhapSZPN3lXYDaY04Ez8=",
+    "url": "https://github.com/ros-visualization/rqt_bag/archive/59824ffa9837a11317f1fe0bbfd04cf268562d4e.tar.gz",
+    "strip_prefix": "rqt_bag-59824ffa9837a11317f1fe0bbfd04cf268562d4e/rqt_bag_plugins",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-oTpOVdwVYgC8rhXX0cjKKHV8GBt2sniZhhGNpokrY/c=",
+        "LICENSE": "sha256-/I8tCV1wiO4U1qY/nSl8uPOZBU3rfCZIC6iAV/oQ1Vo="
+    },
+    "patches": {}
+}

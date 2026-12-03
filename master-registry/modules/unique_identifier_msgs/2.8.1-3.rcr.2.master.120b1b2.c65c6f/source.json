@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-YUSkyNypsTOuEy73gEhMp63Q9OTJvII8jq8F9yShmbY=",
+    "url": "https://github.com/ros2/unique_identifier_msgs/archive/120b1b216095881a6f1e9e74482752b27b578b9a.tar.gz",
+    "strip_prefix": "unique_identifier_msgs-120b1b216095881a6f1e9e74482752b27b578b9a",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-1tZe0e1PaiIAAzrVHdsG+RLF+78FuMuXMVnJj8CgyP0=",
+        "msg/BUILD.bazel": "sha256-u0eqKMzQkCkhHN73j1zZr3Mrow9cw/AW9WFHo5mQMnc="
+    },
+    "patches": {}
+}

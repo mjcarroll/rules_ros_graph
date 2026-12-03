@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-1wjT5T9lbDkoy9d3r8k7z13rxMhEcH76YRpIaofOw1Q=",
+    "url": "https://github.com/ament/ament_lint/archive/4dee501b460ba7a3107c4dd50c3ae5e90c78b359.tar.gz",
+    "strip_prefix": "ament_lint-4dee501b460ba7a3107c4dd50c3ae5e90c78b359/ament_pyflakes",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-82598H1pDjox0WWTpqIl/YS3MZZmumEnZKS2Gv+azM4="
+    },
+    "patches": {}
+}

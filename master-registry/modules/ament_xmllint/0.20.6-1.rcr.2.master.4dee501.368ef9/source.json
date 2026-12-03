@@ -1,0 +1,17 @@
+{
+    "integrity": "sha256-1wjT5T9lbDkoy9d3r8k7z13rxMhEcH76YRpIaofOw1Q=",
+    "url": "https://github.com/ament/ament_lint/archive/4dee501b460ba7a3107c4dd50c3ae5e90c78b359.tar.gz",
+    "strip_prefix": "ament_lint-4dee501b460ba7a3107c4dd50c3ae5e90c78b359/ament_xmllint",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-7OUjIsjhGBtHADwTKjyb2KOPp4syq1tOr8OoT/vR//g=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "ament_xmllint/package_format1.xsd": "sha256-2yMuSVd1HPqnI1gpaRpHWSlzPD2KReiySUa8MygZaHk=",
+        "ament_xmllint/package_format2.xsd": "sha256-pzKK8IWbPxWuTwSRLYRqWO3GZk2x5pr/BhsilAwZQwQ=",
+        "ament_xmllint/package_format3.xsd": "sha256-WFIBgJy/jIHsWk19hNgn9Gdt1ipLwKgS2npIXeoq1Do="
+    },
+    "patches": {
+        "ament_xmllint__main__py.patch": "sha256-6DMjVnLKyusuapC7BFrx9TKz3e7jbI8odcRm+KHcapQ=",
+        "test__test_xmllint__py.patch": "sha256-JjMPlLFttMXRPks/tjssYZMbQtT1TtL72F5LKLXbscA="
+    }
+}

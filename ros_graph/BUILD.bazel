@@ -1,0 +1,46 @@
+load("@pip_ros//:requirements.bzl", "requirement")
+load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["check.py", "verify.py"])
+
+py_binary(
+    name = "render",
+    srcs = ["render.py"],
+)
+
+py_library(
+    name = "graph",
+    srcs = ["__init__.py", "graph.py", "params.py"],
+    deps = [
+        requirement("pyyaml"),
+        "@nodl_src//:nodl_schema",
+        "@nodl_src//:ros2nodl_describe",
+        "@rules_python//python/runfiles",
+    ],
+)
+
+py_binary(
+    name = "resolve",
+    srcs = ["resolve.py"],
+    deps = [":graph"],
+)
+
+py_library(
+    name = "runtime",
+    srcs = [],
+    deps = [
+        ":graph",
+        "@nodl_src//:ros2nodl_describe",
+        "@rclpy//:rclpy",
+        "@rosgraph_msgs//:py",
+    ],
+)
+
+py_test(
+    name = "graph_test",
+    size = "small",
+    srcs = ["graph_test.py"],
+    deps = [":graph"],
+)

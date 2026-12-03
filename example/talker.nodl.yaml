@@ -1,0 +1,14 @@
+nodl_version: 2
+include:
+  - ref: nodl://nodl_common_interfaces/node
+parameters:
+  period_ms:
+    type: int
+    default_value: 1000
+    read_only: true
+    validation:
+      gt<>: [0]
+publishers:
+  - name: chatter
+    type: std_msgs/msg/String
+    qos: {history: KEEP_LAST, depth: 10, reliability: RELIABLE}

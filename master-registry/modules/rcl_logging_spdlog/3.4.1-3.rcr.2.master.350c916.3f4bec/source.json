@@ -1,0 +1,15 @@
+{
+    "integrity": "sha256-sgzhsupQ6XmvV29lUhM73yQjsIdi73XDp4kd4uQecbQ=",
+    "url": "https://github.com/ros2/rcl_logging/archive/350c916a6b48a2bb3cb8c008e06ef511f32db613.tar.gz",
+    "strip_prefix": "rcl_logging-350c916a6b48a2bb3cb8c008e06ef511f32db613/rcl_logging_spdlog",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-s237fmxUUkzNwu2UD+/WdqM1YQFwbICPCLPQQSlukck=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "test/BUILD.bazel": "sha256-FCkdzOjhpjFaAPur9EOX6tFDA3IsrFzEfMopr0EHee4="
+    },
+    "patches": {
+        "src__rcl_logging_spdlog__cpp.patch": "sha256-MDJVcF0jDcLwpaM90ZUqy/gps1ST7ZbUjUgVvcYrnC8=",
+        "test__test_logging_interface__cpp.patch": "sha256-n5pyfasDkQzRAKjz+7Yo7NzAb21CHVUjCGyLSnUcCC8="
+    }
+}

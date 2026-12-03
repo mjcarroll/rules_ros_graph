@@ -1,0 +1,114 @@
+diff --git a/test/rclcpp/executors/test_executors.cpp b/test/rclcpp/executors/test_executors.cpp
+index 854d54a5..caae2047 100644
+--- a/test/rclcpp/executors/test_executors.cpp
++++ b/test/rclcpp/executors/test_executors.cpp
+@@ -1416,7 +1416,7 @@ TYPED_TEST(TestExecutors, testService)
+   ExecutorType executor;
+   executor.add_node(this->node);
+ 
+-  bool spin_exited = false;
++  std::atomic<bool> spin_exited = false;
+ 
+   rclcpp::Node::SharedPtr node = this->node;
+ 
+diff --git a/test/rclcpp/executors/test_reinitialized_timers.cpp b/test/rclcpp/executors/test_reinitialized_timers.cpp
+index 7c6e5979..1657125d 100644
+--- a/test/rclcpp/executors/test_reinitialized_timers.cpp
++++ b/test/rclcpp/executors/test_reinitialized_timers.cpp
+@@ -14,6 +14,7 @@
+ 
+ #include <gtest/gtest.h>
+ 
++#include <atomic>
+ #include <chrono>
+ #include <cstddef>
+ #include <memory>
+@@ -47,11 +48,11 @@ TYPED_TEST(TestTimersLifecycle, timers_lifecycle_reinitialized_object)
+ 
+   executor.add_node(node);
+ 
+-  size_t count_1 = 0;
++  std::atomic<size_t> count_1{0};
+   auto timer_1 = rclcpp::create_timer(
+     node, node->get_clock(), rclcpp::Duration(timers_period), [&count_1]() {count_1++;});
+ 
+-  size_t count_2 = 0;
++  std::atomic<size_t> count_2{0};
+   auto timer_2 = rclcpp::create_timer(
+     node, node->get_clock(), rclcpp::Duration(timers_period), [&count_2]() {count_2++;});
+ 
+diff --git a/test/rclcpp/test_wait_for_message.cpp b/test/rclcpp/test_wait_for_message.cpp
+index 2df59398..5b4bb0d0 100644
+--- a/test/rclcpp/test_wait_for_message.cpp
++++ b/test/rclcpp/test_wait_for_message.cpp
+@@ -14,6 +14,7 @@
+ 
+ #include <gtest/gtest.h>
+ 
++#include <atomic>
+ #include <chrono>
+ #include <future>
+ #include <memory>
+@@ -61,7 +62,7 @@ TEST_F(TestWaitForMessage, wait_for_message) {
+   auto pub = node_->create_publisher<MsgT>(topic_name_, 10);
+ 
+   MsgT out;
+-  auto received = false;
++  std::atomic<bool> received{false};
+   auto wait = std::async(
+     [&]() {
+       auto ret = rclcpp::wait_for_message(out, node_, topic_name_, 5s);
+@@ -93,7 +94,7 @@ TEST_F(TestWaitForMessage, wait_for_message_removes_shutdown_callback) {
+ TEST_F(TestWaitForMessage, wait_for_message_indefinitely) {
+   using MsgT = test_msgs::msg::Strings;
+   MsgT out;
+-  auto received = false;
++  std::atomic<bool> received{false};
+   // Create the subscription while the context is still valid. Some RMWs (e.g. zenoh)
+   // throw if wait_for_message tries to create a subscription after shutdown.
+   auto sub = node_->create_subscription<MsgT>(
+@@ -121,7 +122,7 @@ TEST_F(TestWaitForMessage, wait_for_message_twice_one_sub) {
+ 
+   MsgT out1;
+   MsgT out2;
+-  auto received = false;
++  std::atomic<bool> received{false};
+   auto wait = std::async(
+     [&]() {
+       auto ret = rclcpp::wait_for_message(out1, sub, node_->get_node_options().context(), 5s);
+@@ -150,7 +151,7 @@ TEST_F(TestWaitForMessage, wait_for_last_message) {
+   pub->publish(*get_messages_strings()[0]);
+ 
+   MsgT out;
+-  auto received = false;
++  std::atomic<bool> received{false};
+   auto wait = std::async(
+     [&]() {
+       auto ret = rclcpp::wait_for_message(out, node_, topic_name_, 5s, qos);
+@@ -174,7 +175,7 @@ TEST_F(TestWaitForMessage, wait_for_last_message_with_unbounded_uint8_values) {
+   pub->publish(input);
+ 
+   MsgT out;
+-  auto received = false;
++  std::atomic<bool> received{false};
+   auto wait = std::async(
+     [&]() {
+       auto ret = rclcpp::wait_for_message(out, node_, topic_name_, 5s, qos);
+@@ -202,7 +203,7 @@ TEST(TestWaitForMessageCustomContext, wait_for_message_custom_context) {
+   auto pub = node->create_publisher<MsgT>(topic_name, 10);
+ 
+   MsgT out;
+-  auto received = false;
++  std::atomic<bool> received{false};
+   auto wait = std::async(
+     [&]() {
+       auto ret = rclcpp::wait_for_message(out, node, topic_name, 5s);
+@@ -227,7 +228,7 @@ TEST_F(TestWaitForMessage, wait_for_message_explicit_interfaces) {
+   auto pub = node_->create_publisher<MsgT>(topic_name_, 10);
+ 
+   MsgT out;
+-  auto received = false;
++  std::atomic<bool> received{false};
+   auto wait = std::async(
+     [&]() {
+       auto ret = rclcpp::wait_for_message(

@@ -1,0 +1,21 @@
+diff --git a/test/test_lifecycle_wait_for_message.cpp b/test/test_lifecycle_wait_for_message.cpp
+index 2039a70e..10b0019a 100644
+--- a/test/test_lifecycle_wait_for_message.cpp
++++ b/test/test_lifecycle_wait_for_message.cpp
+@@ -14,6 +14,7 @@
+ 
+ #include <gtest/gtest.h>
+ 
++#include <atomic>
+ #include <chrono>
+ #include <future>
+ #include <memory>
+@@ -64,7 +65,7 @@ TEST_F(TestLifecycleWaitForMessage, wait_for_message_with_lifecycle_node_interfa
+   pub->on_activate();
+ 
+   MsgT out;
+-  auto received = false;
++  std::atomic<bool> received{false};
+   auto wait = std::async(
+     [&]() {
+       // LifecycleNode has no Node::SharedPtr overload; use explicit interfaces.

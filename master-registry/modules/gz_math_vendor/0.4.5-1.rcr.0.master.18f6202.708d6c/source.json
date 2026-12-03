@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-jBSMeOi57GB4U/lz+8pEKsLzR8QnkrkOw3blul14d6s=",
+    "url": "https://github.com/gazebo-release/gz_math_vendor/archive/18f620200ae671940ed2c290390d42e1fee70ac3.tar.gz",
+    "strip_prefix": "gz_math_vendor-18f620200ae671940ed2c290390d42e1fee70ac3",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-6+XTJ1BWvLPgn/wIpl3kr3X0wAbU3FbYgGosQGv26bE="
+    },
+    "patches": {}
+}

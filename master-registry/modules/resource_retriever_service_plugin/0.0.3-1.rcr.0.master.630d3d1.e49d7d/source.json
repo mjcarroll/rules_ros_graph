@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-NQwgjqnkhCVG4ePfFYTWzkVM073ttKGmirZ5FPsL2Rk=",
+    "url": "https://github.com/ros2/resource_retriever_service/archive/630d3d1e184b4805c50290794fa1c2d8f26203ca.tar.gz",
+    "strip_prefix": "resource_retriever_service-630d3d1e184b4805c50290794fa1c2d8f26203ca/resource_retriever_service_plugin",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-E+VN304dIZIrj8w8Y43Hqmcthu9qGPcOKNHIeTfVfvk=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "test/BUILD.bazel": "sha256-94ZlM2jHW0UaWXLyv/fnNALCpCfkUfMc0Q/w3cLtWlw="
+    },
+    "patches": {}
+}

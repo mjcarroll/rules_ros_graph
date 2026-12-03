@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-5L0OD7wKWkNiB79yS5939URmIbl2zBIfNPmGsMi22V8=",
+    "url": "https://github.com/ros2/rosbag2/archive/2bc9e9d41f8aa4dada72a4a974ecc388f75056cd.tar.gz",
+    "strip_prefix": "rosbag2-2bc9e9d41f8aa4dada72a4a974ecc388f75056cd/rosbag2_performance/rosbag2_performance_benchmarking_msgs",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-/dkbdpaob7swzbpLy5zHRCLsgcY1rfdyNUAtPR1xwyc=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "msg/BUILD.bazel": "sha256-1t+XcIIJzlmZnb+JN1BBn1/Ybara2hV4njWJwrQ6GqQ="
+    },
+    "patches": {}
+}

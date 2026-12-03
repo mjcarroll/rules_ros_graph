@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-sK0zZVY0+jvmE8BMj4ksla3CNVg5leGZrU9hxLfqf+g=",
+    "url": "https://github.com/ros2/realtime_support/archive/9e8ed440c088e619f83cbc6deefb70046a532226.tar.gz",
+    "strip_prefix": "realtime_support-9e8ed440c088e619f83cbc6deefb70046a532226/tlsf_cpp",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-fPAvsHpQEVlTCWxl0xMo/mK6I8OAuEctsFkrvKnhOuw=",
+        "LICENSE": "sha256-iXGEnlLsEPa1rFrhtdwBD1yd9fV+BM6ygg/Riwnxdp8=",
+        "test/BUILD.bazel": "sha256-qYaHVK7DcpoI/1erS5nOrL5xNgLbz5ecm3UglK8HAIE="
+    },
+    "patches": {}
+}

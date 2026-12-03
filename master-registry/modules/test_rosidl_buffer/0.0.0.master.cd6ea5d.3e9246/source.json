@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-qYmBMDjBz55iZuYpZ5GaFriZ1auo63PNJEy3XGvPsPU=",
+    "url": "https://github.com/ros2/system_tests/archive/cd6ea5d66e991e13d91a035b158fe47f8251a3f3.tar.gz",
+    "strip_prefix": "system_tests-cd6ea5d66e991e13d91a035b158fe47f8251a3f3/test_rosidl_buffer",
+    "overlay": {
+        "BUILD.bazel": "sha256-Mwa82CMJ0dyqBkJveFq1qRLaWGKAuQEEEdvPpAkXrTY=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "msg/BUILD.bazel": "sha256-9CxahiiZQ9bpnIVpLXc87pdZb6/U3E2y6eiqJ+rXf8A="
+    }
+}

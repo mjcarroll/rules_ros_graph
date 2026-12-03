@@ -1,0 +1,14 @@
+{
+    "integrity": "sha256-1uJTngPKesci+bQUa4RlGTuFHvMsT5MeykQI5kGZzg4=",
+    "url": "https://github.com/ros/ros_tutorials/archive/6d39ef7bf9928bb0d6b5fe4c413c77cf519a5e1c.tar.gz",
+    "strip_prefix": "ros_tutorials-6d39ef7bf9928bb0d6b5fe4c413c77cf519a5e1c/turtlesim",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-xzUfj+Il1pz6hMBTSmgzz7SWBQETZzfxEuNWoA+iV0U=",
+        "LICENSE": "sha256-WpPVgx4Sl6sQ/mQ+GmMeg745KJbaFO4pUShaeQEt9p0=",
+        "launch/BUILD.bazel": "sha256-DxzKNXbeynUS1RB2dqB1OkudJjpCcCgAciA8Weg9128="
+    },
+    "patches": {
+        "package__xml.patch": "sha256-G/dvQk3r2mwb93xBq9caUIwy5y45IZzXP0onkce3EF4="
+    }
+}

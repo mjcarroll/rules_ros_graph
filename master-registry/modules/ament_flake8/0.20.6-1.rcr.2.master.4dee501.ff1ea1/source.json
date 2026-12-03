@@ -1,0 +1,14 @@
+{
+    "integrity": "sha256-1wjT5T9lbDkoy9d3r8k7z13rxMhEcH76YRpIaofOw1Q=",
+    "url": "https://github.com/ament/ament_lint/archive/4dee501b460ba7a3107c4dd50c3ae5e90c78b359.tar.gz",
+    "strip_prefix": "ament_lint-4dee501b460ba7a3107c4dd50c3ae5e90c78b359/ament_flake8",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-OzkizQXmJY0VdnUC+UPegclZJGvbSK4fbrrfOODRXgw=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    },
+    "patches": {
+        "ament_flake8__configuration__ament_flake8__ini.patch": "sha256-WDy7e0/8t0ei5HbNdqxFdylvwX1oQKbhJiboTWg1xek=",
+        "ament_flake8__main__py.patch": "sha256-8UVFz73Dr5NdLeyvk4BB76rFKLN5IInJaxn0cTglSYE="
+    }
+}

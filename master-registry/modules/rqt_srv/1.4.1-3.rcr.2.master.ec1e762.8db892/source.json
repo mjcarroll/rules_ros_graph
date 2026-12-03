@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-KEAMHJaxyQohSECx8+3dgNqdId1e4kRJFlcJ1tYGLwc=",
+    "url": "https://github.com/ros-visualization/rqt_srv/archive/ec1e7629db45d6b3f93921c4b49fe07b73527f58.tar.gz",
+    "strip_prefix": "rqt_srv-ec1e7629db45d6b3f93921c4b49fe07b73527f58",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-/PN11jsBg53JwLpx9jc8yhH8fy88w9C7+Kfhdn/Ptng=",
+        "LICENSE": "sha256-WpPVgx4Sl6sQ/mQ+GmMeg745KJbaFO4pUShaeQEt9p0="
+    },
+    "patches": {}
+}

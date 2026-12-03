@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-/RracIEFBXSBkA2rZhNfwkbxTp2KNxgY+hULP3pzQrg=",
+    "url": "https://github.com/eclipse-iceoryx/iceoryx/archive/35311bfe5338392d65b18f148de70b803f6fc48e.tar.gz",
+    "strip_prefix": "iceoryx-35311bfe5338392d65b18f148de70b803f6fc48e/tools/introspection",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-uTilsB7mztM5WDFNb5L8nljxB4bWVHxohXzjzZRQHCA=",
+        "LICENSE": "sha256-9ahNGXjGjEEUSl7qifRq45yzkpQI/x7L1+tmTLnMceU="
+    },
+    "patches": {
+        "include__iceoryx_introspection__introspection_app__hpp.patch": "sha256-gOMCwwHmyOXS4yXFUbnLgMaLhswt3imJnror/M/Y5NY="
+    }
+}

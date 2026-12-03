@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-sgzhsupQ6XmvV29lUhM73yQjsIdi73XDp4kd4uQecbQ=",
+    "url": "https://github.com/ros2/rcl_logging/archive/350c916a6b48a2bb3cb8c008e06ef511f32db613.tar.gz",
+    "strip_prefix": "rcl_logging-350c916a6b48a2bb3cb8c008e06ef511f32db613/rcl_logging_noop",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-vliLJf5sz15GW1sdFHCHrpGz7Vk8zF3vySM5H51UDm4=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    },
+    "patches": {}
+}

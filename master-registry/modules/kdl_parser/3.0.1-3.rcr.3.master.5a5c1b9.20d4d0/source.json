@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-MY/mS5y7dWWliLFy9H62FtJPYS0MklyAdY0yCxMxg1g=",
+    "url": "https://github.com/ros/kdl_parser/archive/5a5c1b9b70d4a21740a42f4a47157ebcbbe6e850.tar.gz",
+    "strip_prefix": "kdl_parser-5a5c1b9b70d4a21740a42f4a47157ebcbbe6e850",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-FdtOk7doHoBFz8gRO/pKRbwe73a63/9Wjq5nysOwN00=",
+        "test/BUILD.bazel": "sha256-UeR0z1XERDfRDo6wqfy9KmHM6RLdBHl/Ur1U7NT6/DA="
+    },
+    "patches": {}
+}

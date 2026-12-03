@@ -1,0 +1,16 @@
+--- a/src/rclcpp/typesupport_helpers.cpp
++++ b/src/rclcpp/typesupport_helpers.cpp
+@@ -189,9 +189,11 @@
+ {
+   const std::optional<std::string> test_workspace = get_env_variable("TEST_WORKSPACE");
+   std::string error;
+-  auto runfiles = test_workspace
++  // Runfiles::Create*() return a raw pointer that the caller owns.
++  std::unique_ptr<Runfiles> runfiles(
++    test_workspace
+     ? Runfiles::CreateForTest(BAZEL_CURRENT_REPOSITORY, &error)
+-    : Runfiles::Create(get_executable_path(), BAZEL_CURRENT_REPOSITORY, &error);
++    : Runfiles::Create(get_executable_path(), BAZEL_CURRENT_REPOSITORY, &error));
+ 
+   if (!runfiles) {
+     throw std::runtime_error("Failed to create Runfiles: " + error);

@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-bfLMci7AsjtUvRlci6PqqN6K3nPoBbpZJGk5PZLIOyw=",
+    "url": "https://github.com/eProsima/foonathan_memory_vendor/archive/347cb67581e51273a612780eb256a3c134c10bae.tar.gz",
+    "strip_prefix": "foonathan_memory_vendor-347cb67581e51273a612780eb256a3c134c10bae",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-fVIrdleKn33tWcb7f0pj1THJRUg9Z9clFKwo1aWWENU="
+    },
+    "patches": {}
+}

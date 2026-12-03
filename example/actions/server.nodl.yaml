@@ -1,0 +1,6 @@
+nodl_version: 2
+include:
+  - ref: nodl://nodl_common_interfaces/node
+action_servers:
+  - name: fibonacci
+    type: example_interfaces/action/Fibonacci

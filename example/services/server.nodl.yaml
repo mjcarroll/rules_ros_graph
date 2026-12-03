@@ -1,0 +1,6 @@
+nodl_version: 2
+include:
+  - ref: nodl://nodl_common_interfaces/node
+service_servers:
+  - name: reset
+    type: std_srvs/srv/Trigger

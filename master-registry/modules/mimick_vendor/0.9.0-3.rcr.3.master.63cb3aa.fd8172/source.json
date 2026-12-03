@@ -1,0 +1,11 @@
+{
+    "integrity": "sha256-9U/Vr0neb87keXMEvR1lf1Ms5i+4mKb6lt8IHSpWrSk=",
+    "url": "https://github.com/ros2/mimick_vendor/archive/63cb3aa8fa1d0049240798cb4b47de4dd13af284.tar.gz",
+    "strip_prefix": "mimick_vendor-63cb3aa8fa1d0049240798cb4b47de4dd13af284",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-Xof3pfLNCmleyyHQV59Ps8U2URcd9u+aVS6JX45jTbs=",
+        "vendor_install.bzl": "sha256-UNBoakX/NP89cO83JZJULC/0j9wTIOFZmDjm7Dvk0QA="
+    },
+    "patches": {}
+}

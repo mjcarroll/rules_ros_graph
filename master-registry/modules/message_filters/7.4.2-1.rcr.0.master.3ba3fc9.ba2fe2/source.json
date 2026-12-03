@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-zs2x7oI57yRBjsbgNabii1SFTQhustxzmMyDWbP8nFY=",
+    "url": "https://github.com/ros2/message_filters/archive/3ba3fc921c48662a4be32dc7f39003eca36a2c66.tar.gz",
+    "strip_prefix": "message_filters-3ba3fc921c48662a4be32dc7f39003eca36a2c66",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-09S3WY6KNtkPW2MLNI+SZqnny1PwZH4jEmvB/TtKDRA=",
+        "test/BUILD.bazel": "sha256-r8C+3KFTmHdumTmIqCDXTDo7JpN55NVKipkgXUwVaPI="
+    },
+    "patches": {
+        "include__message_filters__input_aligner__hpp.patch": "sha256-FlZJ/RLsUJQxK3d6vg0jmT6EMdJak6qaurcAJdO+AY4="
+    }
+}

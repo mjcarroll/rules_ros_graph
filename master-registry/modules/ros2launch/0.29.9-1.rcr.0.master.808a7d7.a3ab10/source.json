@@ -1,0 +1,13 @@
+{
+    "integrity": "sha256-2Y5oTIxTKVFOx7OAPfs+0GqG3DxBNpHZdeO4rMA7+MM=",
+    "url": "https://github.com/ros2/launch_ros/archive/808a7d7763e1715a363d36d4e0d5df59e895990a.tar.gz",
+    "strip_prefix": "launch_ros-808a7d7763e1715a363d36d4e0d5df59e895990a/ros2launch",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-9S6POajPm30P0hUJJ9zcp1qtcmN6lqCBB4IdWVXxuyo=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA="
+    },
+    "patches": {
+        "package__xml.patch": "sha256-ZfOwqmFdbzhYoFFTRINmHh4+ANIpzyT/Itk/w2WyOfw="
+    }
+}

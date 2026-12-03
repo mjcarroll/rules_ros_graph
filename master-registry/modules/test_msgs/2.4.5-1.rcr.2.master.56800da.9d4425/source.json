@@ -1,0 +1,15 @@
+{
+    "integrity": "sha256-n5ZsUC9nncJ8r4BTL3C5+2oghXT8HwESjm6TxGnFzo8=",
+    "url": "https://github.com/ros2/rcl_interfaces/archive/56800da135660030bb816c72794afba15fe3a538.tar.gz",
+    "strip_prefix": "rcl_interfaces-56800da135660030bb816c72794afba15fe3a538/test_msgs",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-aL99wBNwPl8OmbpJKjodiGe9GRPrcWsUd5enu4ymawc=",
+        "LICENSE": "sha256-z8d0m5b2O9McPEK1xHG/dWgUBT6EfBDz6wA0F7xSPTA=",
+        "action/BUILD.bazel": "sha256-EK1pph2CYQBGHW2jIsEffE+Oyd0urQm4qU/jhVmSiL0=",
+        "msg/BUILD.bazel": "sha256-7nDeZgpQ0OG6W0mwNe3z9n7MHv7D0z3fdmiD8VbuEAw=",
+        "srv/BUILD.bazel": "sha256-ZFziDXF+XrczzzT3C/HsEtVMg/hQu7LyidMVH1iaBuc=",
+        "test/BUILD.bazel": "sha256-oyMVTJJmozS9R+GSMgwq36JvtlR7QWEsq0Ph56aB1Rk="
+    },
+    "patches": {}
+}

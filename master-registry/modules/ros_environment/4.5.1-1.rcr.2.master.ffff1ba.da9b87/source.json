@@ -1,0 +1,10 @@
+{
+    "integrity": "sha256-U14j/u2WxcS9NGiYyq7ykzz+tiMq+HGd0pNHErf3z7E=",
+    "url": "https://github.com/ros/ros_environment/archive/ffff1ba982d545c832d2aacf2b260ac4926dd1e7.tar.gz",
+    "strip_prefix": "ros_environment-ffff1ba982d545c832d2aacf2b260ac4926dd1e7",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-jE9xdwKyBQ5gGfRP3JZNquegljjXbDtATvs6K4ik4x8="
+    },
+    "patches": {}
+}

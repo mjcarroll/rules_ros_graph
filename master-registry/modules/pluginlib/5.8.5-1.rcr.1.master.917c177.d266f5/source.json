@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-CGc2yhBXp4talSrrvGMp3xTjdizoGyvYq8lixceyF/k=",
+    "url": "https://github.com/ros/pluginlib/archive/917c17742785142422821fd11f26397629b7897e.tar.gz",
+    "strip_prefix": "pluginlib-917c17742785142422821fd11f26397629b7897e/pluginlib",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-uQrzu0m1EvNssXv1CLdkOtBLDD2QrwCyi0UipJoro0A=",
+        "LICENSE": "sha256-FDB3+fao3lqZ94wsJHKAH7U88kAnfvZhZC8Hm5rN//g=",
+        "test/BUILD.bazel": "sha256-1z3iMnp8Qvax7s3oZdljVH6r3pfw3Y5lZQZ+I6pPMMQ="
+    },
+    "patches": {}
+}

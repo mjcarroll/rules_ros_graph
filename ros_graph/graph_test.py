@@ -1,0 +1,65 @@
+import unittest
+
+from nodl_schema.models import NodlDocument
+
+from ros_graph.graph import check, qos_problems, resolve_node
+from ros_graph.params import effective_values
+
+
+def node(**interface):
+    return {"interface": interface}
+
+
+def endpoint(name="/t", type="std_msgs/msg/String", **qos):
+    return {"name": name, "type": type, "qos": qos}
+
+
+class CheckTest(unittest.TestCase):
+    def test_qos_direction(self):
+        self.assertTrue(qos_problems({"reliability": "BEST_EFFORT"}, {"reliability": "RELIABLE"}))
+        self.assertFalse(qos_problems({"reliability": "RELIABLE"}, {"reliability": "BEST_EFFORT"}))
+        self.assertTrue(qos_problems({}, {"deadline_ns": 5}))
+
+    def test_type_mismatch(self):
+        errors = check({"nodes": {
+            "/a": node(publishers=[endpoint()]),
+            "/b": node(subscriptions=[endpoint(type="std_msgs/msg/Int32")]),
+        }})
+        self.assertIn("type mismatch", errors[0])
+
+    def test_unmatched(self):
+        self.assertEqual(len(check({"nodes": {"/a": node(publishers=[endpoint()])}})), 1)
+        self.assertEqual(len(check({"nodes": {"/a": node(service_clients=[endpoint()])}})), 1)
+        self.assertEqual(check({"nodes": {"/a": node(service_servers=[endpoint()])}}), [])
+
+
+class ParameterTest(unittest.TestCase):
+    DEFINITIONS = {"rate": {"type": "int", "default_value": 10, "validation": {"gt<>": [0]}}}
+
+    def test_default_and_override(self):
+        self.assertEqual(effective_values("/n", self.DEFINITIONS, {}), {"rate": 10})
+        self.assertEqual(effective_values("/n", self.DEFINITIONS, {"rate": 5}), {"rate": 5})
+
+    def test_rejected(self):
+        for overrides in ({"rate": 0}, {"rate": 1.5}, {"rate": True}, {"typo": 1}):
+            with self.assertRaises(ValueError, msg=overrides):
+                effective_values("/n", self.DEFINITIONS, overrides)
+
+
+class ResolveTest(unittest.TestCase):
+    DOC = NodlDocument.parse_obj({"nodl_version": 2, "publishers": [
+        {"name": "~/out", "type": "std_msgs/String", "qos": {"history": "KEEP_ALL", "reliability": "RELIABLE"}},
+    ]})
+
+    def test_names_types_and_remaps(self):
+        endpoint = resolve_node("/ns/n", self.DOC, {})["publishers"][0]
+        self.assertEqual((endpoint["name"], endpoint["type"]), ("/ns/n/out", "std_msgs/msg/String"))
+        remapped = resolve_node("/ns/n", self.DOC, {"/ns/n:~/out": "words"})
+        self.assertEqual(remapped["publishers"][0]["name"], "/ns/words")
+
+    def test_unused_remap_is_an_error(self):
+        with self.assertRaises(ValueError):
+            resolve_node("/ns/n", self.DOC, {"/ns/n:typo": "words"})
+
+
+unittest.main()

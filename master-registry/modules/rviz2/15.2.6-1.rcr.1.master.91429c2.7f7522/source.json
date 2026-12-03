@@ -1,0 +1,12 @@
+{
+    "integrity": "sha256-X3mqTfb6x3aiKZxcGKwyHbtRh0oh9MRObPgp7pR8bJg=",
+    "url": "https://github.com/ros2/rviz/archive/91429c2a90fc6561f2a936f7f020b4ccc4a770c0.tar.gz",
+    "strip_prefix": "rviz-91429c2a90fc6561f2a936f7f020b4ccc4a770c0/rviz2",
+    "patch_strip": 1,
+    "overlay": {
+        "BUILD.bazel": "sha256-x5TAYwBAaFm4hvFHIoiVknxpRj2sOinz9CTPu5kfqCc=",
+        "LICENSE": "sha256-MQhjDtKLgOTPHKgeqw/fWa96Y+KmubWCbPxqoVK7EiM=",
+        "test/BUILD.bazel": "sha256-WzHYHY6L5KkpXXIC0Izgx3pTCP75gDkwEToU6Hnhg0k="
+    },
+    "patches": {}
+}

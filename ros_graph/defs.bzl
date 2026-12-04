@@ -7,18 +7,22 @@ load("@rules_cc//cc:defs.bzl", "cc_library", "cc_shared_library")
 load("@rules_python//python:defs.bzl", "py_binary", "py_test")
 
 _COMMON_NODE = "@nodl_src//:nodl_common_interfaces/nodl/node.nodl.yaml"
+_COMMON_LIFECYCLE = "@nodl_src//:nodl_common_interfaces/nodl/lifecycle_node.nodl.yaml"
 
 RosNodeInfo = provider(
     doc = "An executable together with the NoDL document describing it.",
     fields = ["binary", "nodl"],
 )
 
-def nodl_cc_library(name, nodl, deps = [], parameters = False, **kwargs):
+def nodl_cc_library(name, nodl, deps = [], parameters = False, lifecycle = False, **kwargs):
     """C++ base-node class generated from a NoDL file.
 
+    Set lifecycle = True when the document includes lifecycle_node.
     Set parameters = True when the document declares its own parameters: Bazel
     needs the output list before the document can be read.
     """
+    if lifecycle:
+        deps = deps + ["@nodl_src//:nodl_runtime_cpp"]
     outs = [name + ".hpp", name + ".cpp"]
     hdrs = [name + ".hpp"]
     if parameters:
@@ -27,10 +31,12 @@ def nodl_cc_library(name, nodl, deps = [], parameters = False, **kwargs):
         deps = deps + ["@generate_parameter_library//:generate_parameter_library"]
     native.genrule(
         name = name + "_gen",
-        srcs = [nodl, _COMMON_NODE],
+        srcs = [nodl, _COMMON_NODE, _COMMON_LIFECYCLE],
         outs = outs,
         cmd = ("D=$$(mktemp -d)/share/ament_index/resource_index; mkdir -p $$D/nodl $$D/packages; touch $$D/packages/nodl_common_interfaces; " +
                "cp $(execpath %s) $$D/nodl/nodl_common_interfaces__node; " % _COMMON_NODE +
+               # Installing rewrites this include; do the same for the temporary index.
+               "sed 's|local://node.nodl.yaml|nodl://nodl_common_interfaces/node|' $(execpath %s) > $$D/nodl/nodl_common_interfaces__lifecycle_node; " % _COMMON_LIFECYCLE +
                "AMENT_PREFIX_PATH=$${D%/share/ament_index/resource_index} " +
                "$(execpath @nodl_src//:generate_cpp) --nodl-file $(execpath %s) --output-dir $(RULEDIR) --target-name %s" % (nodl, name)),
         tools = ["@nodl_src//:generate_cpp"],
@@ -61,7 +67,7 @@ ros_node = rule(
 
 RosGraphInfo = provider(
     doc = "A graph before resolution, so another graph can include it under a namespace.",
-    fields = ["nodes", "external", "containers", "remaps", "params", "inputs", "binaries", "runfiles"],
+    fields = ["nodes", "external", "externally_managed", "containers", "remaps", "params", "inputs", "binaries", "runfiles"],
 )
 
 def _add(into, key, value):
@@ -126,6 +132,7 @@ def _graph_file_impl(ctx):
     nodes = {}
     external = {}
     containers = {}
+    externally_managed = []
     remaps = {}
     params = {}
     inputs = []
@@ -146,6 +153,7 @@ def _graph_file_impl(ctx):
 
         # Keys start with the node name, so they move with it. Relative targets
         # follow the node's new namespace; absolute ones stay global, as in ROS.
+        externally_managed += [namespace + fqn for fqn in sub.externally_managed]
         remaps.update({namespace + k: v for k, v in sub.remaps.items()})
         params.update({namespace + k: v for k, v in sub.params.items()})
         inputs += sub.inputs
@@ -185,17 +193,19 @@ def _graph_file_impl(ctx):
     for fqn, options in ctx.attr.containers.items():
         _add(containers, fqn, json.decode(options))
 
+    externally_managed += ctx.attr.externally_managed
+
     # This graph's own settings win over those of an included graph.
     remaps.update(ctx.attr.remaps)
     params.update(ctx.attr.params)
 
     spec = ctx.actions.declare_file(ctx.label.name + ".spec.json")
-    ctx.actions.write(spec, json.encode({"common_node": ctx.file._common_node.path, "nodes": nodes, "external": external, "containers": containers, "remaps": remaps, "params": params}))
+    ctx.actions.write(spec, json.encode({"common_node": ctx.file._common_node.path, "common_lifecycle": ctx.file._common_lifecycle.path, "externally_managed": externally_managed, "nodes": nodes, "external": external, "containers": containers, "remaps": remaps, "params": params}))
     out = ctx.actions.declare_file(ctx.label.name + ".json")
     ctx.actions.run(
         executable = ctx.executable._resolve,
         arguments = [spec.path, out.path],
-        inputs = [spec, ctx.file._common_node] + inputs,
+        inputs = [spec, ctx.file._common_node, ctx.file._common_lifecycle] + inputs,
         outputs = [out],
         mnemonic = "RosGraphResolve",
     )
@@ -207,6 +217,7 @@ def _graph_file_impl(ctx):
         RosGraphInfo(
             nodes = nodes,
             external = external,
+            externally_managed = externally_managed,
             containers = containers,
             remaps = remaps,
             params = params,
@@ -220,11 +231,13 @@ _graph_file = rule(
     implementation = _graph_file_impl,
     attrs = {
         "containers": attr.string_dict(),
+        "externally_managed": attr.string_list(),
         "external": attr.string_keyed_label_dict(allow_files = True),
         "includes": attr.string_keyed_label_dict(providers = [RosGraphInfo]),
         "nodes": attr.string_keyed_label_dict(providers = [[RosNodeInfo], [RosComponentInfo]]),
         "remaps": attr.string_dict(),
         "params": attr.string_dict(),
+        "_common_lifecycle": attr.label(default = _COMMON_LIFECYCLE, allow_single_file = True),
         "_common_node": attr.label(default = _COMMON_NODE, allow_single_file = True),
         "_resolve": attr.label(default = "//ros_graph:resolve", executable = True, cfg = "exec"),
     },
@@ -269,14 +282,16 @@ _diagram = rule(
     },
 )
 
-def ros_graph(name, nodes = {}, remaps = {}, params = {}, external = {}, includes = {}, containers = {}, tags = [], visibility = None):
+def ros_graph(name, nodes = {}, remaps = {}, params = {}, external = {}, includes = {}, containers = {}, externally_managed = [], tags = [], visibility = None):
     """Declares a graph.
 
     includes maps a namespace ("/robot1") to another ros_graph, whose nodes,
     remaps and params are placed under it. An entry in nodes with the full name
     of an included external node replaces it. containers maps a component
     container name to the full names of the components it loads, or to
-    ros_container() to also choose how it runs them. visibility applies to :<name>,
+    ros_container() to also choose how it runs them. The launch file configures
+    and activates lifecycle nodes, except those in externally_managed, which
+    verify only waits for. visibility applies to :<name>,
     which is what another graph includes.
 
     Creates :<name> (resolved graph JSON), :<name>.check_test (static),
@@ -288,7 +303,7 @@ def ros_graph(name, nodes = {}, remaps = {}, params = {}, external = {}, include
         fqn: json.encode(ros_container(value) if type(value) == "list" else value)
         for fqn, value in containers.items()
     }
-    _graph_file(name = name, nodes = nodes, remaps = remaps, params = params, external = external, includes = includes, containers = containers, visibility = visibility)
+    _graph_file(name = name, nodes = nodes, remaps = remaps, params = params, external = external, includes = includes, containers = containers, externally_managed = externally_managed, visibility = visibility)
     _diagram(name = name + ".diagram", graph = ":" + name, tags = tags)
     args = ["$(rlocationpath :%s)" % name]
 
@@ -311,7 +326,7 @@ def ros_graph(name, nodes = {}, remaps = {}, params = {}, external = {}, include
     launch_ros_binary(
         name = name + ".launch",
         src = name + "_generated.launch.py",
-        data = [":" + name],
+        data = [":" + name, "//ros_graph:activate"],
         deps = ["@rclcpp_components//:component_container"],
         tags = tags,
     )

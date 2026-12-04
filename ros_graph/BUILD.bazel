@@ -27,11 +27,21 @@ py_binary(
     deps = [":graph"],
 )
 
+py_binary(
+    name = "activate",
+    srcs = ["activate.py"],
+    deps = [
+        "@lifecycle_msgs//:py",
+        "@rclpy//:rclpy",
+    ],
+)
+
 py_library(
     name = "runtime",
     srcs = [],
     deps = [
         ":graph",
+        "@lifecycle_msgs//:py",
         "@nodl_src//:ros2nodl_describe",
         "@rclpy//:rclpy",
         "@rosgraph_msgs//:py",

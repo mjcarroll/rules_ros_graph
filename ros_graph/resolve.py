@@ -17,6 +17,9 @@ index = prefix / "share/ament_index/resource_index"
 (index / "packages").mkdir()
 (index / "packages/nodl_common_interfaces").touch()
 (index / "nodl/nodl_common_interfaces__node").write_text(Path(spec["common_node"]).read_text())
+lifecycle = Path(spec["common_lifecycle"]).read_text()
+(index / "nodl/nodl_common_interfaces__lifecycle_node").write_text(
+    lifecycle.replace("local://node.nodl.yaml", "nodl://nodl_common_interfaces/node"))
 os.environ["AMENT_PREFIX_PATH"] = str(prefix)
 
 try:

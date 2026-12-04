@@ -96,6 +96,13 @@ def check_typesupport(fqn, interface, libraries):
         raise ValueError(f"{fqn}: add {labels} to the dynamic_deps of its ros_component")
 
 
+def is_lifecycle(interface):
+    return any(
+        e["type"] == "lifecycle_msgs/srv/ChangeState" and e["name"].endswith("/change_state")
+        for e in interface.get("service_servers") or []
+    )
+
+
 def resolve_graph(spec):
     nodes = {}
     for external, key in ((False, "nodes"), (True, "external")):
@@ -109,6 +116,8 @@ def resolve_graph(spec):
                 node[kind] = entry[kind]
                 if kind == "component":
                     check_typesupport(fqn, node["interface"], entry["libraries"])
+                if is_lifecycle(node["interface"]):
+                    node["lifecycle"] = "external" if fqn in spec.get("externally_managed", []) else "launch"
                 node["remaps"] = {
                     k.partition(":")[2]: v for k, v in spec["remaps"].items() if k.partition(":")[0] == fqn
                 }
@@ -124,6 +133,9 @@ def resolve_graph(spec):
                 node["parameters"] = effective_values(fqn, definitions, overrides)
                 node["overrides"] = overrides
             nodes[fqn] = node
+    for fqn in spec.get("externally_managed", []):
+        if "lifecycle" not in nodes.get(fqn, {}):
+            raise ValueError(f"externally_managed: {fqn} is not a lifecycle node of this graph")
     for kind in ("remaps", "params"):
         unknown = sorted({k.partition(":")[0] for k in spec.get(kind, {})} - set(nodes))
         if unknown:
@@ -170,7 +182,8 @@ def check(graph):
             # A topic needs both ends. A server may go unused, but a client needs a server.
             if not entry[a] and entry[b]:
                 errors.append(f"{kind} {name}: {entry[b][0][0]} has no {a[:-1].replace('_', ' ')}")
-            if kind == "topic" and not entry[b]:
+            # Every lifecycle node announces transitions; nobody has to listen.
+            if kind == "topic" and not entry[b] and types != {"lifecycle_msgs/msg/TransitionEvent"}:
                 errors.append(f"{kind} {name}: {entry[a][0][0]} publishes but nothing subscribes")
             if kind != "topic" and len(entry[a]) > 1:
                 errors.append(f"{kind} {name}: more than one server")

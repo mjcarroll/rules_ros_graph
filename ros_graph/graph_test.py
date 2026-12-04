@@ -4,7 +4,7 @@ from nodl_schema.models import NodlDocument
 
 from ros_graph.graph import check, check_containers, check_typesupport, qos_problems, resolve_node
 from ros_graph.params import effective_values
-from ros_graph.render import mermaid
+from ros_graph.render import mermaid, render
 
 
 def node(**interface):
@@ -71,6 +71,18 @@ class CheckTest(unittest.TestCase):
         check_typesupport("/a", interface, ["libstd_msgs__rosidl_typesupport_cpp.so"])
         with self.assertRaisesRegex(ValueError, "@std_msgs//:cc_shared"):
             check_typesupport("/a", interface, ["libstd_msgs_extra.so"])
+
+    def test_unused_transition_events_are_fine(self):
+        event = endpoint(name="/a/transition_event", type="lifecycle_msgs/msg/TransitionEvent")
+        self.assertEqual(check({"nodes": {"/a": node(publishers=[event])}}), [])
+
+    def test_lifecycle_launch(self):
+        def graph(lifecycle):
+            return {"digest": "d", "containers": {}, "nodes": {"/ns/a": {
+                "external": False, "executable": "x", "remaps": {}, "overrides": {}, "lifecycle": lifecycle}}}
+
+        self.assertIn("ros_graph/activate')] + ['/ns/a']", render(graph("launch")))
+        self.assertNotIn("ros_graph/activate", render(graph("external")))
 
 
 class ParameterTest(unittest.TestCase):

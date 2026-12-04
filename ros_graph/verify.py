@@ -37,6 +37,36 @@ def undeclared_nodes(graph, settle=3.0):
     return sorted(extra), sorted(duplicated), sorted(absent)
 
 
+def inactive_nodes(graph, timeout):
+    """Wait for each lifecycle node to be active; return {fqn: last seen state} for those that are not."""
+    waiting = {fqn: "unreachable" for fqn, node in graph["nodes"].items() if node.get("lifecycle")}
+    if not waiting:
+        return {}
+    import rclpy
+    from lifecycle_msgs.srv import GetState
+
+    rclpy.init()
+    try:
+        node = rclpy.create_node("_ros_graph_state", start_parameter_services=False)
+        clients = {fqn: node.create_client(GetState, fqn + "/get_state") for fqn in waiting}
+        deadline = time.monotonic() + timeout
+        while waiting and time.monotonic() < deadline:
+            for fqn in list(waiting):
+                if not clients[fqn].wait_for_service(timeout_sec=0.2):
+                    continue
+                future = clients[fqn].call_async(GetState.Request())
+                rclpy.spin_until_future_complete(node, future, timeout_sec=1.0)
+                if future.done():
+                    waiting[fqn] = future.result().current_state.label
+                    if waiting[fqn] == "active":
+                        del waiting[fqn]
+            time.sleep(0.2)
+        node.destroy_node()
+    finally:
+        rclpy.shutdown()
+    return waiting
+
+
 def start(launch_binary, launch_file):
     r = runfiles.Create()
     command = [r.Rlocation(launch_binary), r.Rlocation(launch_file)]
@@ -56,8 +86,13 @@ def verify(graph, timeout=15.0):
     observe = runfiles.Create().Rlocation("+new_git_repository+nodl_src/observe")
     _source.observe_binary = lambda: observe
     failures = 0
+    # A lifecycle node only has its whole interface once active, so wait first.
+    inactive = inactive_nodes(graph, timeout)
+    for fqn, state in sorted(inactive.items()):
+        print(f"FAIL {fqn}: lifecycle state is {state}, expected active")
+    failures += len(inactive)
     for fqn, node in sorted(graph["nodes"].items()):
-        if node["external"]:
+        if node["external"] or fqn in inactive:
             continue
         try:
             message = _source.acquire_live(fqn, timeout_sec=timeout, topic=f"/ros_graph/observed_{uuid.uuid4().hex}")

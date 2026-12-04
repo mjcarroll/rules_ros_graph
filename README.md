@@ -21,6 +21,7 @@ bazel build //example:robot.diagram          # Mermaid diagram
 | `//example:composed` | components loaded into a container |
 | `//example:isolated` | `ros_container` executor options |
 | `//example:composed_fleet` | containers moved under namespaces by `includes` |
+| `//example:lifecycle`, `//example:lifecycle_composed` | a lifecycle node or component, activated by the launch file |
 | `//example:fleet` | `includes`: one graph twice, under two namespaces |
 | `//example:recorded` | an included `external` node replaced by a real one |
 | `//example/services:graph` | service server and client |
@@ -49,4 +50,6 @@ Tried on Linux x86_64 with Bazel 9.3.3. The first build compiles a large part of
 - Service QoS cannot be observed, so it is not verified.
 - Components: only the stock `component_container` (executor type, isolation and threads via
   `ros_container`). The container must be running but its interface is not diffed. Component names must be unique within a graph.
-- C++ only; no lifecycle. `nodl_cc_library` needs `parameters = True` for documents with parameters.
+- Lifecycle: `verify` expects `active`, the only state in which the whole interface exists.
+  List nodes in `externally_managed` if something else activates them.
+- C++ only. `nodl_cc_library` needs `parameters = True` for documents with parameters.

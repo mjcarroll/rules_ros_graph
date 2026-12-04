@@ -67,6 +67,15 @@ def render(graph):
             "            output='screen',\n"
             "        ),\n"
         )
+    managed = sorted(fqn for fqn, node in graph["nodes"].items() if node.get("lifecycle") == "launch")
+    if managed:
+        actions += (
+            "        ExecuteProcess(\n"
+            f"            cmd=[r.Rlocation('_main/ros_graph/activate')] + {managed!r},\n"
+            "            additional_env=r.EnvVars(),\n"
+            "            output='screen',\n"
+            "        ),\n"
+        )
     return TEMPLATE.format(digest=graph["digest"], actions=actions)
 
 

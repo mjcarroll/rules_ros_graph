@@ -90,3 +90,44 @@ ros_graph(
     name = "composed_fleet",
     includes = {"/robot1": ":composed", "/robot2": ":isolated"},
 )
+
+# A lifecycle node, which the launch file configures and activates.
+nodl_cc_library(name = "managed_listener_base", nodl = "managed_listener.nodl.yaml", lifecycle = True, deps = ["@std_msgs//:cc"])
+
+cc_binary(name = "managed_listener", srcs = ["managed_listener.cpp", "managed_listener.hpp"], deps = [":managed_listener_base"])
+
+ros_node(name = "managed_listener_node", binary = ":managed_listener", nodl = "managed_listener.nodl.yaml")
+
+ros_graph(
+    name = "lifecycle",
+    nodes = {"/demo/talker": ":talker_node", "/demo/listener": ":managed_listener_node"},
+)
+
+# Nothing activates the listener here, so verify must fail.
+ros_graph(
+    name = "never_activated",
+    nodes = {"/demo/talker": ":talker_node", "/demo/listener": ":managed_listener_node"},
+    externally_managed = ["/demo/listener"],
+    tags = ["manual"],
+)
+
+cc_library(
+    name = "managed_listener_component_library",
+    srcs = ["managed_listener_component.cpp", "managed_listener.hpp"],
+    deps = [":managed_listener_base", "@rclcpp_components//:rclcpp_components_library"],
+    alwayslink = True,
+)
+
+ros_component(
+    name = "managed_listener_component",
+    library = ":managed_listener_component_library",
+    plugin = "ManagedListener",
+    nodl = "managed_listener.nodl.yaml",
+    dynamic_deps = ["@std_msgs//:cc_shared", "@lifecycle_msgs//:cc_shared"],
+)
+
+ros_graph(
+    name = "lifecycle_composed",
+    nodes = {"/demo/talker": ":talker_component", "/demo/listener": ":managed_listener_component"},
+    containers = {"/demo/box": ["/demo/talker", "/demo/listener"]},
+)

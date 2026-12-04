@@ -2,7 +2,7 @@ import unittest
 
 from nodl_schema.models import NodlDocument
 
-from ros_graph.graph import check, check_containers, qos_problems, resolve_node
+from ros_graph.graph import check, check_containers, check_typesupport, qos_problems, resolve_node
 from ros_graph.params import effective_values
 from ros_graph.render import mermaid
 
@@ -65,6 +65,12 @@ class CheckTest(unittest.TestCase):
         ):
             with self.assertRaises(ValueError, msg=containers):
                 check_containers(nodes, containers)
+
+    def test_typesupport(self):
+        interface = {"publishers": [endpoint()]}
+        check_typesupport("/a", interface, ["libstd_msgs__rosidl_typesupport_cpp.so"])
+        with self.assertRaisesRegex(ValueError, "@std_msgs//:cc_shared"):
+            check_typesupport("/a", interface, ["libstd_msgs_extra.so"])
 
 
 class ParameterTest(unittest.TestCase):

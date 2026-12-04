@@ -84,6 +84,18 @@ def check_containers(nodes, containers):
     return containers
 
 
+def check_typesupport(fqn, interface, libraries):
+    """A component's message libraries are loaded at runtime, so linking succeeds without them."""
+    packages = set()
+    for a, b, _, _ in PAIRS:
+        for section in (a, b):
+            packages.update(e["type"].split("/")[0] for e in interface.get(section) or [])
+    missing = sorted(p for p in packages if not any(name.startswith(f"lib{p}__rosidl_typesupport") for name in libraries))
+    if missing:
+        labels = ", ".join(f'"@{p}//:cc_shared"' for p in missing)
+        raise ValueError(f"{fqn}: add {labels} to the dynamic_deps of its ros_component")
+
+
 def resolve_graph(spec):
     nodes = {}
     for external, key in ((False, "nodes"), (True, "external")):
@@ -95,6 +107,8 @@ def resolve_graph(spec):
             if not external:
                 kind = "component" if "component" in entry else "executable"
                 node[kind] = entry[kind]
+                if kind == "component":
+                    check_typesupport(fqn, node["interface"], entry["libraries"])
                 node["remaps"] = {
                     k.partition(":")[2]: v for k, v in spec["remaps"].items() if k.partition(":")[0] == fqn
                 }

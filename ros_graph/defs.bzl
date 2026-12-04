@@ -164,7 +164,13 @@ def _graph_file_impl(ctx):
             external.pop(fqn, None)
         inputs.append(info.nodl)
         if RosComponentInfo in target:
-            _add(nodes, fqn, {"nodl": info.nodl.path, "component": {"package": info.package, "plugin": info.plugin}})
+            # What the container can dlopen, so the resolver can spot a missing dynamic_deps entry.
+            libraries = sorted([
+                s.target_file.basename
+                for s in info.index[DefaultInfo].default_runfiles.symlinks.to_list()
+                if s.path.startswith("lib/")
+            ])
+            _add(nodes, fqn, {"nodl": info.nodl.path, "component": {"package": info.package, "plugin": info.plugin}, "libraries": libraries})
             runfiles = runfiles.merge(info.index[DefaultInfo].default_runfiles)
         else:
             exe = info.binary[DefaultInfo].files_to_run.executable

@@ -48,9 +48,21 @@ class CheckTest(unittest.TestCase):
         self.assertIn("i0 --> n1", text)
 
     def test_containers(self):
+        def box(*components, executor="single-threaded", threads=None):
+            return {"components": list(components), "executor": executor, "isolated": False, "threads": threads}
+
         nodes = {"/a": {"component": {}}, "/b": {"executable": "b"}}
-        self.assertEqual(check_containers(nodes, {"/box": ["/a"]}), {"/box": ["/a"]})
-        for containers in ({}, {"/box": ["/a", "/b"]}, {"/box": ["/a"], "/other": ["/a"]}, {"/b": ["/a"]}):
+        good = {"/box": box("/a", executor="multi-threaded", threads=2)}
+        self.assertEqual(check_containers(nodes, good), good)
+        for containers in (
+            {},
+            {"/box": box("/a", "/b")},
+            {"/box": box("/a"), "/other": box("/a")},
+            {"/b": box("/a")},
+            {"/box": box("/a", executor="multi")},
+            {"/box": box("/a", threads=2)},
+            {"/box": box("/a", executor="events-cbg", threads=0)},
+        ):
             with self.assertRaises(ValueError, msg=containers):
                 check_containers(nodes, containers)
 

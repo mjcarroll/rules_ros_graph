@@ -33,7 +33,8 @@ def undeclared_nodes(graph, settle=3.0):
     # launch_ros starts its own node to send the load requests to containers.
     extra = {fqn for fqn in seen if fqn not in declared and not (graph["containers"] and re.fullmatch(r"/launch_ros_\d+", fqn))}
     duplicated = {fqn for fqn in seen if seen.count(fqn) > 1}
-    return sorted(extra), sorted(duplicated)
+    absent = set(graph["containers"]) - set(seen)
+    return sorted(extra), sorted(duplicated), sorted(absent)
 
 
 def start(launch_binary, launch_file):
@@ -82,12 +83,14 @@ def verify(graph, timeout=15.0):
         print(f"{'FAIL' if bad else 'OK  '} {fqn}")
         for d in differences:
             print(f"     {d}")
-    extra, duplicated = undeclared_nodes(graph)
+    extra, duplicated, absent = undeclared_nodes(graph)
+    for fqn in absent:
+        print(f"FAIL {fqn}: container is not running")
     for fqn in extra:
         print(f"FAIL {fqn}: running but not declared")
     for fqn in duplicated:
         print(f"FAIL {fqn}: more than one node has this name")
-    return failures + len(extra) + len(duplicated)
+    return failures + len(extra) + len(duplicated) + len(absent)
 
 
 if __name__ == "__main__":

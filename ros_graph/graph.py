@@ -57,13 +57,24 @@ def resolve_node(fqn, doc, remaps):
     return data
 
 
+EXECUTORS = ("single-threaded", "multi-threaded", "events-cbg")
+
+
 def check_containers(nodes, containers):
     """Every component is loaded by exactly one container, and only components are."""
     loaded = []
-    for container, members in containers.items():
+    for container, options in containers.items():
         if not container.startswith("/") or container in nodes:
             raise ValueError(f"container name {container!r} must be absolute and unique")
-        for member in members:
+        if options["executor"] not in EXECUTORS:
+            raise ValueError(f"{container}: executor must be one of {', '.join(EXECUTORS)}")
+        threads = options["threads"]
+        if threads is not None:
+            if type(threads) is not int or threads < 1:
+                raise ValueError(f"{container}: threads must be a positive integer")
+            if options["executor"] == "single-threaded":
+                raise ValueError(f"{container}: threads has no effect on a single-threaded executor")
+        for member in options["components"]:
             if "component" not in nodes.get(member, {}):
                 raise ValueError(f"{container}: {member} is not a component of this graph")
             loaded.append(member)

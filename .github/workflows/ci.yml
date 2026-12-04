@@ -26,5 +26,24 @@ jobs:
           disk-cache: ${{ github.workflow }}
           repository-cache: true
 
+      # Skipped when the secret is unavailable, as on pull requests from forks.
+      - name: Use BuildBuddy cache and remote execution
+        env:
+          KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        if: env.KEY != ''
+        run: |
+          cat > ~/.bazelrc <<EOF
+          build --bes_results_url=https://rcr-nightly.buildbuddy.io/invocation/
+          build --bes_backend=grpcs://rcr-nightly.buildbuddy.io
+          build --bes_header=x-buildbuddy-api-key=$KEY
+          common --remote_cache=grpcs://rcr-nightly.buildbuddy.io
+          common --remote_header=x-buildbuddy-api-key=$KEY
+          common --remote_upload_local_results=true
+          common --remote_timeout=10m
+          common --remote_executor=grpcs://rcr-nightly.buildbuddy.io
+          common --remote_default_exec_properties=container-image=docker://gcr.io/flame-public/rbe-ubuntu24-04:latest
+          common --jobs=100
+          EOF
+
       - name: Test
         run: bazel test --test_output=errors //...

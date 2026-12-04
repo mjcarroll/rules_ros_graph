@@ -1,7 +1,9 @@
 """Declare ROS 2 runtime graphs from NoDL and check them at build and run time."""
 
-load("@launch//:defs.bzl", "launch_binary")
-load("@rules_cc//cc:defs.bzl", "cc_library")
+load("@launch_ros//:defs.bzl", "launch_ros_binary")
+load("@rclcpp_components//:defs.bzl", "rclcpp_components_register_nodes")
+load("@rosdistro//ament:defs.bzl", "ament_index")
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_shared_library")
 load("@rules_python//python:defs.bzl", "py_binary", "py_test")
 
 _COMMON_NODE = "@nodl_src//:nodl_common_interfaces/nodl/node.nodl.yaml"
@@ -59,7 +61,7 @@ ros_node = rule(
 
 RosGraphInfo = provider(
     doc = "A graph before resolution, so another graph can include it under a namespace.",
-    fields = ["nodes", "external", "remaps", "params", "inputs", "binaries", "runfiles"],
+    fields = ["nodes", "external", "containers", "remaps", "params", "inputs", "binaries", "runfiles"],
 )
 
 def _add(into, key, value):
@@ -67,9 +69,49 @@ def _add(into, key, value):
         fail("node %s is declared more than once" % key)
     into[key] = value
 
+RosComponentInfo = provider(
+    doc = "A loadable component together with the NoDL document describing it.",
+    fields = ["plugin", "package", "index", "nodl"],
+)
+
+def _ros_component_impl(ctx):
+    return [
+        RosComponentInfo(plugin = ctx.attr.plugin, package = ctx.attr.package_name, index = ctx.attr.index, nodl = ctx.file.nodl),
+        DefaultInfo(files = depset([ctx.file.nodl]), runfiles = ctx.attr.index[DefaultInfo].default_runfiles),
+    ]
+
+_ros_component = rule(
+    implementation = _ros_component_impl,
+    attrs = {
+        "index": attr.label(mandatory = True),
+        "nodl": attr.label(mandatory = True, allow_single_file = True),
+        "package_name": attr.string(mandatory = True),
+        "plugin": attr.string(mandatory = True),
+    },
+    provides = [RosComponentInfo],
+)
+
+def ros_component(name, library, plugin, nodl, dynamic_deps = [], visibility = None):
+    """Declares a loadable component.
+
+    library is a cc_library that registers plugin with RCLCPP_COMPONENTS_REGISTER_NODE.
+    dynamic_deps must name the shared libraries of what it links, such as
+    message packages, beyond rclcpp. name is also the package the container
+    loads it from, so it must be unique within a graph.
+    """
+    cc_shared_library(
+        name = name + "_so",
+        deps = [library],
+        dynamic_deps = ["@rclcpp//:rclcpp", "@rclcpp_components//:rclcpp_components"] + dynamic_deps,
+    )
+    rclcpp_components_register_nodes(name = name + "_records", component = ":" + name + "_so", plugins = [plugin])
+    ament_index(name = name + "_index", export_name = name, components = [":" + name + "_records"], libraries = [":" + name + "_so"])
+    _ros_component(name = name, index = ":" + name + "_index", nodl = nodl, package_name = name, plugin = plugin, visibility = visibility)
+
 def _graph_file_impl(ctx):
     nodes = {}
     external = {}
+    containers = {}
     remaps = {}
     params = {}
     inputs = []
@@ -83,6 +125,8 @@ def _graph_file_impl(ctx):
             _add(nodes, namespace + fqn, entry)
         for fqn, entry in sub.external.items():
             _add(external, namespace + fqn, entry)
+        for fqn, members in sub.containers.items():
+            _add(containers, namespace + fqn, [namespace + m for m in members])
 
         # Keys start with the node name, so they move with it. Relative targets
         # follow the node's new namespace; absolute ones stay global, as in ROS.
@@ -92,28 +136,39 @@ def _graph_file_impl(ctx):
         binaries += sub.binaries
         runfiles = runfiles.merge(sub.runfiles)
     for fqn, target in ctx.attr.nodes.items():
-        info = target[RosNodeInfo]
+
+        if RosComponentInfo in target:
+            info = target[RosComponentInfo]
+        else:
+            info = target[RosNodeInfo]
 
         # A real node may take the place of an included graph's external node.
         # Declaring both in this graph is still rejected by the resolver.
         if fqn not in ctx.attr.external:
             external.pop(fqn, None)
-        exe = info.binary[DefaultInfo].files_to_run.executable
-        _add(nodes, fqn, {"nodl": info.nodl.path, "executable": ctx.workspace_name + "/" + exe.short_path})
         inputs.append(info.nodl)
-        binaries.append(exe)
-        runfiles = runfiles.merge(info.binary[DefaultInfo].default_runfiles)
+        if RosComponentInfo in target:
+            _add(nodes, fqn, {"nodl": info.nodl.path, "component": {"package": info.package, "plugin": info.plugin}})
+            runfiles = runfiles.merge(info.index[DefaultInfo].default_runfiles)
+        else:
+            exe = info.binary[DefaultInfo].files_to_run.executable
+            _add(nodes, fqn, {"nodl": info.nodl.path, "executable": ctx.workspace_name + "/" + exe.short_path})
+            binaries.append(exe)
+            runfiles = runfiles.merge(info.binary[DefaultInfo].default_runfiles)
     for fqn, nodl in ctx.attr.external.items():
         f = nodl[DefaultInfo].files.to_list()[0]
         _add(external, fqn, {"nodl": f.path})
         inputs.append(f)
+
+    for fqn, members in ctx.attr.containers.items():
+        _add(containers, fqn, members)
 
     # This graph's own settings win over those of an included graph.
     remaps.update(ctx.attr.remaps)
     params.update(ctx.attr.params)
 
     spec = ctx.actions.declare_file(ctx.label.name + ".spec.json")
-    ctx.actions.write(spec, json.encode({"common_node": ctx.file._common_node.path, "nodes": nodes, "external": external, "remaps": remaps, "params": params}))
+    ctx.actions.write(spec, json.encode({"common_node": ctx.file._common_node.path, "nodes": nodes, "external": external, "containers": containers, "remaps": remaps, "params": params}))
     out = ctx.actions.declare_file(ctx.label.name + ".json")
     ctx.actions.run(
         executable = ctx.executable._resolve,
@@ -130,6 +185,7 @@ def _graph_file_impl(ctx):
         RosGraphInfo(
             nodes = nodes,
             external = external,
+            containers = containers,
             remaps = remaps,
             params = params,
             inputs = inputs,
@@ -141,9 +197,10 @@ def _graph_file_impl(ctx):
 _graph_file = rule(
     implementation = _graph_file_impl,
     attrs = {
+        "containers": attr.string_list_dict(),
         "external": attr.string_keyed_label_dict(allow_files = True),
         "includes": attr.string_keyed_label_dict(providers = [RosGraphInfo]),
-        "nodes": attr.string_keyed_label_dict(providers = [RosNodeInfo]),
+        "nodes": attr.string_keyed_label_dict(providers = [[RosNodeInfo], [RosComponentInfo]]),
         "remaps": attr.string_dict(),
         "params": attr.string_dict(),
         "_common_node": attr.label(default = _COMMON_NODE, allow_single_file = True),
@@ -190,19 +247,20 @@ _diagram = rule(
     },
 )
 
-def ros_graph(name, nodes = {}, remaps = {}, params = {}, external = {}, includes = {}, tags = [], visibility = None):
+def ros_graph(name, nodes = {}, remaps = {}, params = {}, external = {}, includes = {}, containers = {}, tags = [], visibility = None):
     """Declares a graph.
 
     includes maps a namespace ("/robot1") to another ros_graph, whose nodes,
     remaps and params are placed under it. An entry in nodes with the full name
-    of an included external node replaces it. visibility applies to :<name>,
+    of an included external node replaces it. containers maps a component
+    container name to the full names of the components it loads. visibility applies to :<name>,
     which is what another graph includes.
 
     Creates :<name> (resolved graph JSON), :<name>.check_test (static),
     :<name>.diagram (Mermaid), :<name>.launch, :<name>.verify (run against a live system) and
     :<name>.conformance_test (launch, observe, diff).
     """
-    _graph_file(name = name, nodes = nodes, remaps = remaps, params = params, external = external, includes = includes, visibility = visibility)
+    _graph_file(name = name, nodes = nodes, remaps = remaps, params = params, external = external, includes = includes, containers = containers, visibility = visibility)
     _diagram(name = name + ".diagram", graph = ":" + name, tags = tags)
     args = ["$(rlocationpath :%s)" % name]
 
@@ -222,7 +280,13 @@ def ros_graph(name, nodes = {}, remaps = {}, params = {}, external = {}, include
         "deps": ["//ros_graph:runtime"],
     }
     _launch_file(name = name + "_generated.launch.py", graph = ":" + name, tags = tags)
-    launch_binary(name = name + ".launch", src = name + "_generated.launch.py", data = [":" + name], tags = tags)
+    launch_ros_binary(
+        name = name + ".launch",
+        src = name + "_generated.launch.py",
+        data = [":" + name],
+        deps = ["@rclcpp_components//:component_container"],
+        tags = tags,
+    )
     py_binary(name = name + ".verify", srcs = ["//ros_graph:verify.py"], main = "//ros_graph:verify.py", args = args, tags = tags, **runtime)
     py_test(
         name = name + ".conformance_test",

@@ -1,6 +1,7 @@
 """Observe each node of a resolved graph on the live system and diff it."""
 
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -28,7 +29,9 @@ def undeclared_nodes(graph, settle=3.0):
     finally:
         rclpy.shutdown()
     # A name appearing twice means a second process took a declared name.
-    extra = {fqn for fqn in seen if fqn not in graph["nodes"]}
+    declared = set(graph["nodes"]) | set(graph["containers"])
+    # launch_ros starts its own node to send the load requests to containers.
+    extra = {fqn for fqn in seen if fqn not in declared and not (graph["containers"] and re.fullmatch(r"/launch_ros_\d+", fqn))}
     duplicated = {fqn for fqn in seen if seen.count(fqn) > 1}
     return sorted(extra), sorted(duplicated)
 

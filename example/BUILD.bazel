@@ -1,11 +1,11 @@
-load("@rules_cc//cc:defs.bzl", "cc_binary")
-load("//ros_graph:defs.bzl", "nodl_cc_library", "ros_graph", "ros_node")
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+load("//ros_graph:defs.bzl", "nodl_cc_library", "ros_component", "ros_graph", "ros_node")
 
 nodl_cc_library(name = "talker_base", nodl = "talker.nodl.yaml", parameters = True, deps = ["@std_msgs//:cc"])
 
 nodl_cc_library(name = "listener_base", nodl = "listener.nodl.yaml", deps = ["@std_msgs//:cc"])
 
-[cc_binary(name = n, srcs = [n + ".cpp"], deps = [":" + n + "_base"]) for n in ["talker", "listener"]]
+[cc_binary(name = n, srcs = [n + ".cpp", n + ".hpp"], deps = [":" + n + "_base"]) for n in ["talker", "listener"]]
 
 ros_node(name = "talker_node", binary = ":talker", nodl = "talker.nodl.yaml")
 
@@ -49,4 +49,27 @@ ros_graph(
     name = "recorded",
     includes = {"/site": ":remapped"},
     nodes = {"/site/demo/recorder": ":listener_node"},
+)
+
+# The same two nodes as components sharing one container process.
+[cc_library(
+    name = n + "_component_library",
+    srcs = [n + "_component.cpp", n + ".hpp"],
+    deps = [":" + n + "_base", "@rclcpp_components//:rclcpp_components_library"],
+    alwayslink = True,
+) for n in ["talker", "listener"]]
+
+[ros_component(
+    name = n + "_component",
+    library = ":" + n + "_component_library",
+    plugin = n.capitalize(),
+    nodl = n + ".nodl.yaml",
+    dynamic_deps = ["@std_msgs//:cc_shared"],
+) for n in ["talker", "listener"]]
+
+ros_graph(
+    name = "composed",
+    nodes = {"/demo/talker": ":talker_component", "/demo/listener": ":listener_component"},
+    containers = {"/demo/box": ["/demo/talker", "/demo/listener"]},
+    params = {"/demo/talker:period_ms": "200"},
 )

@@ -2,7 +2,7 @@ import unittest
 
 from nodl_schema.models import NodlDocument
 
-from ros_graph.graph import check, qos_problems, resolve_node
+from ros_graph.graph import check, check_containers, qos_problems, resolve_node
 from ros_graph.params import effective_values
 from ros_graph.render import mermaid
 
@@ -46,6 +46,13 @@ class CheckTest(unittest.TestCase):
         self.assertIn('n1["/b"]:::external', text)
         self.assertIn("n0 --> i0", text)
         self.assertIn("i0 --> n1", text)
+
+    def test_containers(self):
+        nodes = {"/a": {"component": {}}, "/b": {"executable": "b"}}
+        self.assertEqual(check_containers(nodes, {"/box": ["/a"]}), {"/box": ["/a"]})
+        for containers in ({}, {"/box": ["/a", "/b"]}, {"/box": ["/a"], "/other": ["/a"]}, {"/b": ["/a"]}):
+            with self.assertRaises(ValueError, msg=containers):
+                check_containers(nodes, containers)
 
 
 class ParameterTest(unittest.TestCase):

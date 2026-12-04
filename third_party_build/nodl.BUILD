@@ -1,12 +1,26 @@
 load("@rosdistro//cc:defs.bzl", "collect_transitive_dynamic_deps", "ros_local_defines")
 load("@pip_graph//:requirements.bzl", graph_requirement = "requirement")
 load("@pip_ros//:requirements.bzl", "requirement")
-load("@rules_cc//cc:defs.bzl", "cc_binary")
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
 load("@rules_python//python:defs.bzl", "py_binary", "py_library")
 
 package(default_visibility = ["//visibility:public"])
 
-exports_files(["nodl_common_interfaces/nodl/node.nodl.yaml"])
+exports_files([
+    "nodl_common_interfaces/nodl/node.nodl.yaml",
+    "nodl_common_interfaces/nodl/lifecycle_node.nodl.yaml",
+])
+
+cc_library(
+    name = "nodl_runtime_cpp",
+    hdrs = glob(["nodl_runtime_cpp/include/**/*.hpp"]),
+    includes = ["nodl_runtime_cpp/include"],
+    deps = [
+        "@lifecycle_msgs//:cc",
+        "@rclcpp//:rclcpp_library",
+        "@rclcpp_lifecycle//:rclcpp_lifecycle_library",
+    ],
+)
 
 py_library(
     name = "nodl_schema",

@@ -1,0 +1,11 @@
+--- a/BUILD.bazel	2026-12-04 10:51:33.082373608 -0600
++++ b/BUILD.bazel	2026-12-04 10:51:33.114577548 -0600
+@@ -18,7 +18,7 @@
+ 
+ genrule(
+     name = "container_node_sizes_impl",
+-    srcs = [":foonathan_memory_node_size_debugger"],
++    tools = [":foonathan_memory_node_size_debugger"],
+     outs = [
+ 	"container_node_sizes_impl.hpp"
+     ],

@@ -2448,3 +2448,10 @@ graph_pip.parse(
     requirements_lock = "//third_party_build:requirements.txt",
 )
 use_repo(graph_pip, "pip_graph")
+
+# The genrule runs a built tool; listed in srcs, it fails under remote execution.
+single_version_override(
+    module_name = "foonathan_memory",
+    patch_strip = 1,
+    patches = ["//third_party_build:foonathan_memory_tools.patch"],
+)

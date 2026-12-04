@@ -41,6 +41,6 @@ py_library(
 py_test(
     name = "graph_test",
     size = "small",
-    srcs = ["graph_test.py"],
+    srcs = ["graph_test.py", "render.py"],
     deps = [":graph"],
 )

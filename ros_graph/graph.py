@@ -130,8 +130,8 @@ def check(graph):
                 errors.append(f"{kind} {name}: {entry[b][0][0]} has no {a[:-1].replace('_', ' ')}")
             if kind == "topic" and not entry[b]:
                 errors.append(f"{kind} {name}: {entry[a][0][0]} publishes but nothing subscribes")
-            if kind == "service" and len(entry[a]) > 1:
-                errors.append(f"service {name}: more than one server")
+            if kind != "topic" and len(entry[a]) > 1:
+                errors.append(f"{kind} {name}: more than one server")
             if kind == "topic":
                 for pub_node, pub in entry[a]:
                     for sub_node, sub in entry[b]:

@@ -1,4 +1,4 @@
-"""Render a resolved graph as a launch file."""
+"""Render a resolved graph as a launch file or a Mermaid diagram."""
 
 import json
 import sys
@@ -37,9 +37,39 @@ def render(graph):
     return TEMPLATE.format(digest=graph["digest"], actions=actions)
 
 
+# section a node declares -> (interface kind, whether data flows out of the node)
+_ENDS = {
+    "publishers": ("topic", True),
+    "subscriptions": ("topic", False),
+    "service_clients": ("service", True),
+    "service_servers": ("service", False),
+    "action_clients": ("action", True),
+    "action_servers": ("action", False),
+}
+
+
+def mermaid(graph):
+    """Nodes are boxes (dashed if external); topics, services and actions sit between them."""
+    lines = ["flowchart LR", "    classDef external stroke-dasharray: 5 5"]
+    ids = {}
+    edges = []
+    for index, (fqn, node) in enumerate(sorted(graph["nodes"].items())):
+        lines.append(f'    n{index}["{fqn}"]' + (":::external" if node["external"] else ""))
+        for section, (kind, outward) in _ENDS.items():
+            for endpoint in node["interface"].get(section) or []:
+                key = (kind, endpoint["name"])
+                if key not in ids:
+                    ids[key] = f"i{len(ids)}"
+                    label = endpoint["name"] if kind == "topic" else f'{kind} {endpoint["name"]}'
+                    lines.append(f'    {ids[key]}(["{label}"])')
+                ends = (f"n{index}", ids[key]) if outward else (ids[key], f"n{index}")
+                edges.append("    {} --> {}".format(*ends))
+    return "\n".join(lines + edges) + "\n"
+
+
 if __name__ == "__main__":
-    graph_path, out_path = sys.argv[1:]
+    graph_path, out_path, *kind = sys.argv[1:]
     with open(graph_path) as f:
         graph = json.load(f)
     with open(out_path, "w") as f:
-        f.write(render(graph))
+        f.write(mermaid(graph) if kind == ["mermaid"] else render(graph))

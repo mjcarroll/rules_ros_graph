@@ -4,6 +4,7 @@ from nodl_schema.models import NodlDocument
 
 from ros_graph.graph import check, qos_problems, resolve_node
 from ros_graph.params import effective_values
+from ros_graph.render import mermaid
 
 
 def node(**interface):
@@ -31,6 +32,20 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(len(check({"nodes": {"/a": node(publishers=[endpoint()])}})), 1)
         self.assertEqual(len(check({"nodes": {"/a": node(service_clients=[endpoint()])}})), 1)
         self.assertEqual(check({"nodes": {"/a": node(service_servers=[endpoint()])}}), [])
+
+    def test_duplicate_servers(self):
+        for section, kind in (("service_servers", "service"), ("action_servers", "action")):
+            server = node(**{section: [endpoint()]})
+            self.assertEqual(check({"nodes": {"/a": server, "/b": server}}), [f"{kind} /t: more than one server"])
+
+    def test_diagram_direction(self):
+        text = mermaid({"nodes": {
+            "/a": {"external": False, "interface": {"publishers": [endpoint()]}},
+            "/b": {"external": True, "interface": {"subscriptions": [endpoint()]}},
+        }})
+        self.assertIn('n1["/b"]:::external', text)
+        self.assertIn("n0 --> i0", text)
+        self.assertIn("i0 --> n1", text)
 
 
 class ParameterTest(unittest.TestCase):

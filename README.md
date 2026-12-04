@@ -9,6 +9,7 @@ bazel test //example:bad_qos.check_test      # fails on purpose
 bazel run  //example:robot.launch            # run the generated launch file
 bazel run  //example:robot.verify            # observe the live nodes and diff
 bazel build //example:robot                  # resolved graph JSON with digest
+bazel build //example:robot.diagram          # Mermaid diagram
 ```
 
 ## Examples
@@ -17,6 +18,8 @@ bazel build //example:robot                  # resolved graph JSON with digest
 |---|---|
 | `//example:robot` | topics, a parameter override |
 | `//example:remapped` | `remaps` and an `external` node |
+| `//example:fleet` | `includes`: one graph twice, under two namespaces |
+| `//example:recorded` | an included `external` node replaced by a real one |
 | `//example/services:graph` | service server and client |
 | `//example/actions:graph` | action server and client |
 | `//example:bad_qos`, `//example/*:no_server` | graphs that fail their static check on purpose (tagged `manual`) |

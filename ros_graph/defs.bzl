@@ -57,26 +57,63 @@ ros_node = rule(
     provides = [RosNodeInfo],
 )
 
+RosGraphInfo = provider(
+    doc = "A graph before resolution, so another graph can include it under a namespace.",
+    fields = ["nodes", "external", "remaps", "params", "inputs", "binaries", "runfiles"],
+)
+
+def _add(into, key, value):
+    if key in into:
+        fail("node %s is declared more than once" % key)
+    into[key] = value
+
 def _graph_file_impl(ctx):
     nodes = {}
+    external = {}
+    remaps = {}
+    params = {}
     inputs = []
     binaries = []
     runfiles = ctx.runfiles()
+    for namespace, target in ctx.attr.includes.items():
+        if not namespace.startswith("/") or namespace.endswith("/"):
+            fail("include namespace %r must look like /name" % namespace)
+        sub = target[RosGraphInfo]
+        for fqn, entry in sub.nodes.items():
+            _add(nodes, namespace + fqn, entry)
+        for fqn, entry in sub.external.items():
+            _add(external, namespace + fqn, entry)
+
+        # Keys start with the node name, so they move with it. Relative targets
+        # follow the node's new namespace; absolute ones stay global, as in ROS.
+        remaps.update({namespace + k: v for k, v in sub.remaps.items()})
+        params.update({namespace + k: v for k, v in sub.params.items()})
+        inputs += sub.inputs
+        binaries += sub.binaries
+        runfiles = runfiles.merge(sub.runfiles)
     for fqn, target in ctx.attr.nodes.items():
         info = target[RosNodeInfo]
+
+        # A real node may take the place of an included graph's external node.
+        # Declaring both in this graph is still rejected by the resolver.
+        if fqn not in ctx.attr.external:
+            external.pop(fqn, None)
         exe = info.binary[DefaultInfo].files_to_run.executable
-        nodes[fqn] = {"nodl": info.nodl.path, "executable": ctx.workspace_name + "/" + exe.short_path}
+        _add(nodes, fqn, {"nodl": info.nodl.path, "executable": ctx.workspace_name + "/" + exe.short_path})
         inputs.append(info.nodl)
         binaries.append(exe)
         runfiles = runfiles.merge(info.binary[DefaultInfo].default_runfiles)
-    external = {}
     for fqn, nodl in ctx.attr.external.items():
         f = nodl[DefaultInfo].files.to_list()[0]
-        external[fqn] = {"nodl": f.path}
+        _add(external, fqn, {"nodl": f.path})
         inputs.append(f)
 
+    # This graph's own settings win over those of an included graph.
+    remaps.update(ctx.attr.remaps)
+    params.update(ctx.attr.params)
+
     spec = ctx.actions.declare_file(ctx.label.name + ".spec.json")
-    ctx.actions.write(spec, json.encode({"common_node": ctx.file._common_node.path, "nodes": nodes, "external": external, "remaps": ctx.attr.remaps, "params": ctx.attr.params}))
+    ctx.actions.write(spec, json.encode({"common_node": ctx.file._common_node.path, "nodes": nodes, "external": external, "remaps": remaps, "params": params}))
     out = ctx.actions.declare_file(ctx.label.name + ".json")
     ctx.actions.run(
         executable = ctx.executable._resolve,
@@ -85,15 +122,27 @@ def _graph_file_impl(ctx):
         outputs = [out],
         mnemonic = "RosGraphResolve",
     )
-    return [DefaultInfo(
-        files = depset([out]),
-        runfiles = runfiles.merge(ctx.runfiles(files = [out] + binaries)),
-    )]
+    return [
+        DefaultInfo(
+            files = depset([out]),
+            runfiles = runfiles.merge(ctx.runfiles(files = [out] + binaries)),
+        ),
+        RosGraphInfo(
+            nodes = nodes,
+            external = external,
+            remaps = remaps,
+            params = params,
+            inputs = inputs,
+            binaries = binaries,
+            runfiles = runfiles,
+        ),
+    ]
 
 _graph_file = rule(
     implementation = _graph_file_impl,
     attrs = {
         "external": attr.string_keyed_label_dict(allow_files = True),
+        "includes": attr.string_keyed_label_dict(providers = [RosGraphInfo]),
         "nodes": attr.string_keyed_label_dict(providers = [RosNodeInfo]),
         "remaps": attr.string_dict(),
         "params": attr.string_dict(),
@@ -122,14 +171,39 @@ _launch_file = rule(
     },
 )
 
-def ros_graph(name, nodes, remaps = {}, params = {}, external = {}, tags = []):
+def _diagram_impl(ctx):
+    out = ctx.actions.declare_file(ctx.label.name[:-len(".diagram")] + ".mmd")
+    ctx.actions.run(
+        executable = ctx.executable._render,
+        arguments = [ctx.file.graph.path, out.path, "mermaid"],
+        inputs = [ctx.file.graph],
+        outputs = [out],
+        mnemonic = "RosGraphDiagram",
+    )
+    return [DefaultInfo(files = depset([out]))]
+
+_diagram = rule(
+    implementation = _diagram_impl,
+    attrs = {
+        "graph": attr.label(allow_single_file = True),
+        "_render": attr.label(default = "//ros_graph:render", executable = True, cfg = "exec"),
+    },
+)
+
+def ros_graph(name, nodes = {}, remaps = {}, params = {}, external = {}, includes = {}, tags = [], visibility = None):
     """Declares a graph.
 
+    includes maps a namespace ("/robot1") to another ros_graph, whose nodes,
+    remaps and params are placed under it. An entry in nodes with the full name
+    of an included external node replaces it. visibility applies to :<name>,
+    which is what another graph includes.
+
     Creates :<name> (resolved graph JSON), :<name>.check_test (static),
-    :<name>.launch, :<name>.verify (run against a live system) and
+    :<name>.diagram (Mermaid), :<name>.launch, :<name>.verify (run against a live system) and
     :<name>.conformance_test (launch, observe, diff).
     """
-    _graph_file(name = name, nodes = nodes, remaps = remaps, params = params, external = external)
+    _graph_file(name = name, nodes = nodes, remaps = remaps, params = params, external = external, includes = includes, visibility = visibility)
+    _diagram(name = name + ".diagram", graph = ":" + name, tags = tags)
     args = ["$(rlocationpath :%s)" % name]
 
     py_test(

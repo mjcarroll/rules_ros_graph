@@ -36,3 +36,17 @@ ros_graph(
         "/demo/recorder:chatter": "words",
     },
 )
+
+# The same graph twice under separate namespaces, with one parameter changed for the second.
+ros_graph(
+    name = "fleet",
+    includes = {"/robot1": ":robot", "/robot2": ":robot"},
+    params = {"/robot2/demo/talker:period_ms": "500"},
+)
+
+# Includes :remapped and supplies a real node for its external recorder.
+ros_graph(
+    name = "recorded",
+    includes = {"/site": ":remapped"},
+    nodes = {"/site/demo/recorder": ":listener_node"},
+)

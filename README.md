@@ -32,6 +32,9 @@ bazel build //example:robot.diagram          # Mermaid diagram
 
 `ros_graph_image` (in `ros_graph/image`) packages a graph as one OCI image: stripped binaries, a single
 RMW, an install-style prefix under `/app`, and a small supervisor that stops everything if a node exits.
+The supervisor serves `/livez`, `/readyz` (live graph vs. declaration: nodes, publishers, subscriptions,
+service servers, reliability and durability) and Prometheus `/metrics` on port 8080
+(`ROS_GRAPH_HTTP_PORT`). Parameters, lifecycle state, service clients and actions are not checked.
 No launch or Python. Plain processes only: no containers or launch-activated lifecycle nodes yet.
 
 ```

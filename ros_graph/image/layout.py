@@ -10,7 +10,7 @@ PREFIX = "app"
 
 
 def commands(graph):
-    """One tab-separated argv per process, mirroring the generated launch file."""
+    """One line per process, the node name then its argv, tab-separated, mirroring the generated launch file."""
     if graph["containers"]:
         raise ValueError("component containers are not supported in images yet")
     lines = []
@@ -28,7 +28,23 @@ def commands(graph):
             argv += ["-p", f"{key}:={json.dumps(value)}"]
         if any("\t" in a or "\n" in a for a in argv):
             raise ValueError(f"{fqn}: arguments cannot contain tabs or newlines")
-        lines.append("\t".join(argv))
+        lines.append("\t".join([fqn] + argv))
+    return "".join(line + "\n" for line in lines)
+
+
+def expected(graph):
+    """What the supervisor should observe, one endpoint per line (see compare.hpp)."""
+    lines = [f"digest {graph['digest']}"]
+    for fqn, node in sorted(graph["nodes"].items()):
+        if node["external"]:
+            continue
+        lines.append(f"node {fqn}")
+        for section, short in (("publishers", "pub"), ("subscriptions", "sub"), ("service_servers", "srv")):
+            for endpoint in node["interface"].get(section) or []:
+                qos = endpoint.get("qos") or {}
+                values = [qos.get(k) for k in ("reliability", "durability")]
+                values = [v if v in ("RELIABLE", "BEST_EFFORT", "VOLATILE", "TRANSIENT_LOCAL") else "-" for v in values]
+                lines.append(" ".join([short, fqn, endpoint["name"], endpoint["type"]] + values))
     return "".join(line + "\n" for line in lines)
 
 
@@ -67,6 +83,7 @@ def main(graph_path, manifest_path, supervisor, out_path):
     try:
         contents = layout(graph, files, supervisor)
         text = commands(graph)
+        expectation = expected(graph)
     except ValueError as error:
         sys.exit(f"ERROR: {error}")
     with tarfile.open(out_path, "w") as tar:
@@ -74,6 +91,7 @@ def main(graph_path, manifest_path, supervisor, out_path):
             executable = name.startswith((f"{PREFIX}/bin/", f"{PREFIX}/lib/")) or name == f"{PREFIX}/supervisor"
             add(tar, name, Path(source).read_bytes(), 0o755 if executable else 0o644)
         add(tar, f"{PREFIX}/commands", text.encode(), 0o644)
+        add(tar, f"{PREFIX}/expected", expectation.encode(), 0o644)
         add(tar, f"{PREFIX}/graph.json", Path(graph_path).read_bytes(), 0o644)
 
 

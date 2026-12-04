@@ -58,7 +58,8 @@ def ros_graph_image(name, graph, rmw = "rmw_fastrtps_cpp", base = "@distroless_c
         name = name,
         base = base,
         tars = [":" + name + "_layer"],
-        entrypoint = ["/app/supervisor", "/app/commands"],
+        entrypoint = ["/app/supervisor", "/app/commands", "/app/expected"],
+        exposed_ports = ["8080/tcp"],
         env = {
             "AMENT_PREFIX_PATH": "/app",
             "LD_LIBRARY_PATH": "/app/lib",

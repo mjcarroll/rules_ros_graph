@@ -36,10 +36,10 @@ def render(graph):
             "            output='screen',\n"
             "        ),\n"
         )
-    for fqn, members in sorted(graph["containers"].items()):
+    for fqn, options in sorted(graph["containers"].items()):
         namespace, _, name = fqn.rpartition("/")
         components = ""
-        for member in members:
+        for member in options["components"]:
             node = graph["nodes"][member]
             member_namespace, _, member_name = member.rpartition("/")
             parameters = [node["overrides"]] if node["overrides"] else []
@@ -53,12 +53,16 @@ def render(graph):
                 f"                    parameters={parameters!r},\n"
                 "                ),\n"
             )
+        arguments = ["--executor-type", options["executor"]] + (["--isolated"] if options["isolated"] else [])
+        threads = [{"thread_num": options["threads"]}] if options["threads"] else []
         actions += (
             "        ComposableNodeContainer(\n"
             f"            name={name!r},\n"
             f"            namespace={namespace or '/'!r},\n"
             "            package='rclcpp_components',\n"
             "            executable='component_container',\n"
+            f"            arguments={arguments!r},\n"
+            f"            parameters={threads!r},\n"
             f"            composable_node_descriptions=[\n{components}            ],\n"
             "            output='screen',\n"
             "        ),\n"

@@ -19,6 +19,8 @@ bazel build //example:robot.diagram          # Mermaid diagram
 | `//example:robot` | topics, a parameter override |
 | `//example:remapped` | `remaps` and an `external` node |
 | `//example:composed` | components loaded into a container |
+| `//example:isolated` | `ros_container` executor options |
+| `//example:composed_fleet` | containers moved under namespaces by `includes` |
 | `//example:fleet` | `includes`: one graph twice, under two namespaces |
 | `//example:recorded` | an included `external` node replaced by a real one |
 | `//example/services:graph` | service server and client |
@@ -45,6 +47,6 @@ Tried on Linux x86_64 with Bazel 9.3.3. The first build compiles a large part of
   External nodes are allowed but not diffed or required to be running.
 - Hidden infrastructure endpoints (rosout, parameter services) are ignored.
 - Service QoS cannot be observed, so it is not verified.
-- Components: containers are `component_container` only (no executor choice), and the container itself is
-  not diffed. Component names must be unique within a graph.
+- Components: only the stock `component_container` (executor type, isolation and threads via
+  `ros_container`). The container must be running but its interface is not diffed. Component names must be unique within a graph.
 - C++ only; no lifecycle. `nodl_cc_library` needs `parameters = True` for documents with parameters.

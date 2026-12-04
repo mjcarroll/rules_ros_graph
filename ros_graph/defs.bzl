@@ -108,6 +108,20 @@ def ros_component(name, library, plugin, nodl, dynamic_deps = [], visibility = N
     ament_index(name = name + "_index", export_name = name, components = [":" + name + "_records"], libraries = [":" + name + "_so"])
     _ros_component(name = name, index = ":" + name + "_index", nodl = nodl, package_name = name, plugin = plugin, visibility = visibility)
 
+# Starlark has no enums: a struct makes a misspelled executor fail at load time.
+executors = struct(
+    SINGLE_THREADED = "single-threaded",
+    MULTI_THREADED = "multi-threaded",
+    EVENTS_CBG = "events-cbg",
+)
+
+def ros_container(components, executor = executors.SINGLE_THREADED, isolated = False, threads = None):
+    """Options for one entry of ros_graph(containers = ...).
+
+    executor is one of the executors constants. isolated gives each component its own executor. threads sets thread_num.
+    """
+    return {"components": components, "executor": executor, "isolated": isolated, "threads": threads}
+
 def _graph_file_impl(ctx):
     nodes = {}
     external = {}
@@ -125,8 +139,10 @@ def _graph_file_impl(ctx):
             _add(nodes, namespace + fqn, entry)
         for fqn, entry in sub.external.items():
             _add(external, namespace + fqn, entry)
-        for fqn, members in sub.containers.items():
-            _add(containers, namespace + fqn, [namespace + m for m in members])
+        for fqn, options in sub.containers.items():
+            moved = dict(options)
+            moved["components"] = [namespace + m for m in options["components"]]
+            _add(containers, namespace + fqn, moved)
 
         # Keys start with the node name, so they move with it. Relative targets
         # follow the node's new namespace; absolute ones stay global, as in ROS.
@@ -160,8 +176,8 @@ def _graph_file_impl(ctx):
         _add(external, fqn, {"nodl": f.path})
         inputs.append(f)
 
-    for fqn, members in ctx.attr.containers.items():
-        _add(containers, fqn, members)
+    for fqn, options in ctx.attr.containers.items():
+        _add(containers, fqn, json.decode(options))
 
     # This graph's own settings win over those of an included graph.
     remaps.update(ctx.attr.remaps)
@@ -197,7 +213,7 @@ def _graph_file_impl(ctx):
 _graph_file = rule(
     implementation = _graph_file_impl,
     attrs = {
-        "containers": attr.string_list_dict(),
+        "containers": attr.string_dict(),
         "external": attr.string_keyed_label_dict(allow_files = True),
         "includes": attr.string_keyed_label_dict(providers = [RosGraphInfo]),
         "nodes": attr.string_keyed_label_dict(providers = [[RosNodeInfo], [RosComponentInfo]]),
@@ -253,13 +269,19 @@ def ros_graph(name, nodes = {}, remaps = {}, params = {}, external = {}, include
     includes maps a namespace ("/robot1") to another ros_graph, whose nodes,
     remaps and params are placed under it. An entry in nodes with the full name
     of an included external node replaces it. containers maps a component
-    container name to the full names of the components it loads. visibility applies to :<name>,
+    container name to the full names of the components it loads, or to
+    ros_container() to also choose how it runs them. visibility applies to :<name>,
     which is what another graph includes.
 
     Creates :<name> (resolved graph JSON), :<name>.check_test (static),
     :<name>.diagram (Mermaid), :<name>.launch, :<name>.verify (run against a live system) and
     :<name>.conformance_test (launch, observe, diff).
     """
+    # A plain list of components means a container with the default options.
+    containers = {
+        fqn: json.encode(ros_container(value) if type(value) == "list" else value)
+        for fqn, value in containers.items()
+    }
     _graph_file(name = name, nodes = nodes, remaps = remaps, params = params, external = external, includes = includes, containers = containers, visibility = visibility)
     _diagram(name = name + ".diagram", graph = ":" + name, tags = tags)
     args = ["$(rlocationpath :%s)" % name]

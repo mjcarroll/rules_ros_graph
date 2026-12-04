@@ -1,5 +1,5 @@
 load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
-load("//ros_graph:defs.bzl", "nodl_cc_library", "ros_component", "ros_graph", "ros_node")
+load("//ros_graph:defs.bzl", "executors", "nodl_cc_library", "ros_component", "ros_container", "ros_graph", "ros_node")
 
 nodl_cc_library(name = "talker_base", nodl = "talker.nodl.yaml", parameters = True, deps = ["@std_msgs//:cc"])
 
@@ -72,4 +72,21 @@ ros_graph(
     nodes = {"/demo/talker": ":talker_component", "/demo/listener": ":listener_component"},
     containers = {"/demo/box": ["/demo/talker", "/demo/listener"]},
     params = {"/demo/talker:period_ms": "200"},
+)
+
+# Each component on its own multi-threaded executor, with the same composed graph twice.
+ros_graph(
+    name = "isolated",
+    nodes = {"/demo/talker": ":talker_component", "/demo/listener": ":listener_component"},
+    containers = {"/demo/box": ros_container(
+        ["/demo/talker", "/demo/listener"],
+        executor = executors.MULTI_THREADED,
+        isolated = True,
+        threads = 2,
+    )},
+)
+
+ros_graph(
+    name = "composed_fleet",
+    includes = {"/robot1": ":composed", "/robot2": ":isolated"},
 )

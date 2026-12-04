@@ -6,6 +6,8 @@ import sys
 TEMPLATE = '''# GENERATED from graph {digest}. Do not edit.
 from launch import LaunchDescription
 from launch.actions import ExecuteProcess
+from launch_ros.actions import ComposableNodeContainer
+from launch_ros.descriptions import ComposableNode
 from python.runfiles import runfiles
 
 
@@ -19,7 +21,7 @@ def generate_launch_description():
 def render(graph):
     actions = ""
     for fqn, node in sorted(graph["nodes"].items()):
-        if node["external"]:
+        if node["external"] or "component" in node:
             continue
         namespace, _, name = fqn.rpartition("/")
         remaps = [f"__node:={name}", f"__ns:={namespace or '/'}"]
@@ -31,6 +33,33 @@ def render(graph):
             "        ExecuteProcess(\n"
             f"            cmd=[r.Rlocation({node['executable']!r})] + {arguments!r},\n"
             "            additional_env=r.EnvVars(),\n"
+            "            output='screen',\n"
+            "        ),\n"
+        )
+    for fqn, members in sorted(graph["containers"].items()):
+        namespace, _, name = fqn.rpartition("/")
+        components = ""
+        for member in members:
+            node = graph["nodes"][member]
+            member_namespace, _, member_name = member.rpartition("/")
+            parameters = [node["overrides"]] if node["overrides"] else []
+            components += (
+                "                ComposableNode(\n"
+                f"                    package={node['component']['package']!r},\n"
+                f"                    plugin={node['component']['plugin']!r},\n"
+                f"                    name={member_name!r},\n"
+                f"                    namespace={member_namespace or '/'!r},\n"
+                f"                    remappings={sorted(node['remaps'].items())!r},\n"
+                f"                    parameters={parameters!r},\n"
+                "                ),\n"
+            )
+        actions += (
+            "        ComposableNodeContainer(\n"
+            f"            name={name!r},\n"
+            f"            namespace={namespace or '/'!r},\n"
+            "            package='rclcpp_components',\n"
+            "            executable='component_container',\n"
+            f"            composable_node_descriptions=[\n{components}            ],\n"
             "            output='screen',\n"
             "        ),\n"
         )

@@ -57,6 +57,22 @@ def resolve_node(fqn, doc, remaps):
     return data
 
 
+def check_containers(nodes, containers):
+    """Every component is loaded by exactly one container, and only components are."""
+    loaded = []
+    for container, members in containers.items():
+        if not container.startswith("/") or container in nodes:
+            raise ValueError(f"container name {container!r} must be absolute and unique")
+        for member in members:
+            if "component" not in nodes.get(member, {}):
+                raise ValueError(f"{container}: {member} is not a component of this graph")
+            loaded.append(member)
+    for fqn, node in sorted(nodes.items()):
+        if "component" in node and loaded.count(fqn) != 1:
+            raise ValueError(f"{fqn}: component must be in exactly one container, found {loaded.count(fqn)}")
+    return containers
+
+
 def resolve_graph(spec):
     nodes = {}
     for external, key in ((False, "nodes"), (True, "external")):
@@ -66,7 +82,8 @@ def resolve_graph(spec):
             doc = strip_infrastructure(load_nodl(Path(entry["nodl"])))
             node = {"external": external, "interface": resolve_node(fqn, doc, spec["remaps"])}
             if not external:
-                node["executable"] = entry["executable"]
+                kind = "component" if "component" in entry else "executable"
+                node[kind] = entry[kind]
                 node["remaps"] = {
                     k.partition(":")[2]: v for k, v in spec["remaps"].items() if k.partition(":")[0] == fqn
                 }
@@ -86,7 +103,7 @@ def resolve_graph(spec):
         unknown = sorted({k.partition(":")[0] for k in spec.get(kind, {})} - set(nodes))
         if unknown:
             raise ValueError(f"{kind} name unknown nodes: {unknown}")
-    graph = {"nodes": nodes}
+    graph = {"nodes": nodes, "containers": check_containers(nodes, spec.get("containers", {}))}
     graph["digest"] = "sha256:" + hashlib.sha256(json.dumps(graph, sort_keys=True).encode()).hexdigest()
     return graph
 

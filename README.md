@@ -28,6 +28,17 @@ bazel build //example:robot.diagram          # Mermaid diagram
 | `//example/actions:graph` | action server and client |
 | `//example:bad_qos`, `//example/*:no_server` | graphs that fail their static check on purpose (tagged `manual`) |
 
+## Container images
+
+`ros_graph_image` (in `ros_graph/image`) packages a graph as one OCI image: stripped binaries, a single
+RMW, an install-style prefix under `/app`, and a small supervisor that stops everything if a node exits.
+No launch or Python. Plain processes only: no containers or launch-activated lifecycle nodes yet.
+
+```
+bazel run //example:robot_image.load
+docker run --rm --network host --ipc host robot_image:latest
+```
+
 ## Setup
 
 Tried on Linux x86_64 with Bazel 9.3.3. The first build compiles a large part of ROS and takes a while.

@@ -1,0 +1,21 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+load("@rules_python//python:defs.bzl", "py_binary", "py_test")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_binary(
+    name = "supervisor",
+    srcs = ["supervisor.cpp"],
+)
+
+py_binary(
+    name = "layout",
+    srcs = ["layout.py"],
+)
+
+py_test(
+    name = "layout_test",
+    size = "small",
+    srcs = ["layout.py", "layout_test.py"],
+    imports = ["."],
+)

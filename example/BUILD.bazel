@@ -1,5 +1,6 @@
 load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
 load("//ros_graph:defs.bzl", "executors", "nodl_cc_library", "ros_component", "ros_container", "ros_graph", "ros_node")
+load("//ros_graph/image:defs.bzl", "ros_graph_image")
 
 nodl_cc_library(name = "talker_base", nodl = "talker.nodl.yaml", parameters = True, deps = ["@std_msgs//:cc"])
 
@@ -131,3 +132,5 @@ ros_graph(
     nodes = {"/demo/talker": ":talker_component", "/demo/listener": ":managed_listener_component"},
     containers = {"/demo/box": ["/demo/talker", "/demo/listener"]},
 )
+
+ros_graph_image(name = "robot_image", graph = ":robot")

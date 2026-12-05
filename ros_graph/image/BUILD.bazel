@@ -18,6 +18,8 @@ cc_test(
 cc_binary(
     name = "supervisor",
     srcs = ["manage.hpp", "supervisor.cpp"],
+    # Share ROS with component_container instead of linking another copy.
+    dynamic_deps = ["@rclcpp//:transitive_dynamic_deps", "@composition_interfaces//:cc_shared", "@lifecycle_msgs//:cc_shared"],
     deps = [
         ":compare",
         "@composition_interfaces//:cc",

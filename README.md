@@ -43,6 +43,9 @@ bazel run //example:robot_image.load
 docker run --rm --network host --ipc host robot_image:latest
 ```
 
+For smaller images, link node binaries against the shared ROS libraries, otherwise each carries its own copy:
+`dynamic_deps = ["@rclcpp//:transitive_dynamic_deps", "@std_msgs//:cc_shared"]`.
+
 ## Setup
 
 Tried on Linux x86_64 with Bazel 9.3.3. The first build compiles a large part of ROS and takes a while.

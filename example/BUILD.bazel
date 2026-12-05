@@ -1,11 +1,12 @@
 load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
 load("//ros_graph:defs.bzl", "executors", "nodl_cc_library", "ros_component", "ros_container", "ros_graph", "ros_node")
+load("//ros_graph/image:defs.bzl", "ros_graph_image")
 
 nodl_cc_library(name = "talker_base", nodl = "talker.nodl.yaml", parameters = True, deps = ["@std_msgs//:cc"])
 
 nodl_cc_library(name = "listener_base", nodl = "listener.nodl.yaml", deps = ["@std_msgs//:cc"])
 
-[cc_binary(name = n, srcs = [n + ".cpp", n + ".hpp"], deps = [":" + n + "_base"]) for n in ["talker", "listener"]]
+[cc_binary(name = n, srcs = [n + ".cpp", n + ".hpp"], dynamic_deps = ["@rclcpp//:transitive_dynamic_deps", "@std_msgs//:cc_shared"], deps = [":" + n + "_base"]) for n in ["talker", "listener"]]
 
 ros_node(name = "talker_node", binary = ":talker", nodl = "talker.nodl.yaml")
 
@@ -94,7 +95,7 @@ ros_graph(
 # A lifecycle node, which the launch file configures and activates.
 nodl_cc_library(name = "managed_listener_base", nodl = "managed_listener.nodl.yaml", lifecycle = True, deps = ["@std_msgs//:cc"])
 
-cc_binary(name = "managed_listener", srcs = ["managed_listener.cpp", "managed_listener.hpp"], deps = [":managed_listener_base"])
+cc_binary(name = "managed_listener", srcs = ["managed_listener.cpp", "managed_listener.hpp"], dynamic_deps = ["@rclcpp_lifecycle//:transitive_dynamic_deps", "@std_msgs//:cc_shared"], deps = [":managed_listener_base"])
 
 ros_node(name = "managed_listener_node", binary = ":managed_listener", nodl = "managed_listener.nodl.yaml")
 
@@ -131,3 +132,10 @@ ros_graph(
     nodes = {"/demo/talker": ":talker_component", "/demo/listener": ":managed_listener_component"},
     containers = {"/demo/box": ["/demo/talker", "/demo/listener"]},
 )
+
+ros_graph_image(name = "robot_image", graph = ":robot")
+
+# Components in a container, with one lifecycle component and one lifecycle process.
+ros_graph_image(name = "lifecycle_image", graph = ":lifecycle")
+
+ros_graph_image(name = "lifecycle_composed_image", graph = ":lifecycle_composed")

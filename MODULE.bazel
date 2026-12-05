@@ -2455,3 +2455,15 @@ single_version_override(
     patch_strip = 1,
     patches = ["//third_party_build:foonathan_memory_tools.patch"],
 )
+
+# Images of a graph (ros_graph/image).
+bazel_dep(name = "rules_oci", version = "2.3.5")
+
+oci = use_extension("@rules_oci//oci:extensions.bzl", "oci")
+oci.pull(
+    name = "distroless_cc",
+    image = "gcr.io/distroless/cc-debian13",
+    platforms = ["linux/amd64"],
+    digest = "sha256:29ee70762214fe8190cea04ef1c0a84a8365879e047ce8f911ae5a5ab2355fa2",
+)
+use_repo(oci, "distroless_cc", "distroless_cc_linux_amd64")

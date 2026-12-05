@@ -1,0 +1,41 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+load("@rules_python//python:defs.bzl", "py_binary", "py_test")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "compare",
+    hdrs = ["compare.hpp"],
+)
+
+cc_test(
+    name = "compare_test",
+    size = "small",
+    srcs = ["compare_test.cpp"],
+    deps = [":compare"],
+)
+
+cc_binary(
+    name = "supervisor",
+    srcs = ["manage.hpp", "supervisor.cpp"],
+    # Share ROS with component_container instead of linking another copy.
+    dynamic_deps = ["@rclcpp//:transitive_dynamic_deps", "@composition_interfaces//:cc_shared", "@lifecycle_msgs//:cc_shared"],
+    deps = [
+        ":compare",
+        "@composition_interfaces//:cc",
+        "@lifecycle_msgs//:cc",
+        "@rclcpp//:rclcpp_library",
+    ],
+)
+
+py_binary(
+    name = "layout",
+    srcs = ["layout.py"],
+)
+
+py_test(
+    name = "layout_test",
+    size = "small",
+    srcs = ["layout.py", "layout_test.py"],
+    imports = ["."],
+)

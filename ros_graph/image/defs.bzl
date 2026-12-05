@@ -18,9 +18,10 @@ _image_config = transition(
 def _layer_impl(ctx):
     graph = ctx.attr.graph[0][DefaultInfo]
     supervisor = ctx.attr._supervisor[0][DefaultInfo]
+    container = ctx.attr._container[0][DefaultInfo]
     entries = []
     inputs = []
-    for runfiles in [graph.default_runfiles, supervisor.default_runfiles]:
+    for runfiles in [graph.default_runfiles, supervisor.default_runfiles, container.default_runfiles]:
         for f in runfiles.files.to_list():
             entries.append("file\t%s\t%s" % (ctx.workspace_name + "/" + f.short_path, f.path))
             inputs.append(f)
@@ -34,8 +35,8 @@ def _layer_impl(ctx):
     out = ctx.actions.declare_file(ctx.label.name + ".tar")
     ctx.actions.run(
         executable = ctx.executable._layout,
-        arguments = [graph_json.path, manifest.path, executable.path, out.path],
-        inputs = depset(inputs + [manifest, graph_json, executable]),
+        arguments = [graph_json.path, manifest.path, executable.path, container.files_to_run.executable.path, out.path],
+        inputs = depset(inputs + [manifest, graph_json, executable, container.files_to_run.executable]),
         outputs = [out],
         mnemonic = "RosGraphImageLayer",
     )
@@ -46,6 +47,7 @@ _layer = rule(
     attrs = {
         "graph": attr.label(mandatory = True, cfg = _image_config),
         "rmw": attr.string(mandatory = True),
+        "_container": attr.label(default = "@rclcpp_components//:component_container", cfg = _image_config),
         "_layout": attr.label(default = "//ros_graph/image:layout", executable = True, cfg = "exec"),
         "_supervisor": attr.label(default = "//ros_graph/image:supervisor", cfg = _image_config),
     },
@@ -58,7 +60,7 @@ def ros_graph_image(name, graph, rmw = "rmw_fastrtps_cpp", base = "@distroless_c
         name = name,
         base = base,
         tars = [":" + name + "_layer"],
-        entrypoint = ["/app/supervisor", "/app/commands", "/app/expected"],
+        entrypoint = ["/app/supervisor", "/app/commands", "/app/expected", "/app/plan"],
         exposed_ports = ["8080/tcp"],
         env = {
             "AMENT_PREFIX_PATH": "/app",

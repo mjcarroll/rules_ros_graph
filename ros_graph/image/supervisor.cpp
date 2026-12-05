@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "compare.hpp"
+#include "manage.hpp"
 #include "rclcpp/rclcpp.hpp"
 
 namespace
@@ -40,7 +41,9 @@ std::atomic<bool> stopping{false};
 std::string digest;
 
 // Look at the live graph. Nodes the graph does not declare are ignored.
-void check(rclcpp::Node & node, const ros_graph::Graph & expected)
+void check(
+  rclcpp::Node & node, const ros_graph::Graph & expected, const std::vector<std::string> & containers,
+  const std::vector<std::string> & inactive)
 {
   ros_graph::Graph observed;
   std::map<std::string, int> instances;
@@ -79,7 +82,16 @@ void check(rclcpp::Node & node, const ros_graph::Graph & expected)
       // The node left between the two queries; the next round reports it.
     }
   }
-  const auto result = ros_graph::compare(expected, observed, instances);
+  auto result = ros_graph::compare(expected, observed, instances);
+  // A container only has to be there; its own interface is not declared.
+  for (const auto & fqn : containers) {
+    if (!instances.count(fqn)) {
+      result.push_back({"missing_node", fqn});
+    }
+  }
+  for (const auto & detail : inactive) {
+    result.push_back({"inactive", detail});
+  }
   std::lock_guard<std::mutex> lock(mutex);
   const auto text = [](const auto & list) {
       std::string all;
@@ -123,7 +135,7 @@ std::string metrics()
   }
   std::map<std::string, int> kinds;
   for (const char * kind : {"missing_node", "duplicate_node", "missing_endpoint", "undeclared_endpoint",
-      "type_mismatch", "qos_mismatch"})
+      "type_mismatch", "qos_mismatch", "inactive"})
   {
     kinds[kind] = 0;
   }
@@ -208,14 +220,16 @@ void serve(int server)
 
 int main(int argc, char ** argv)
 {
-  if (argc != 3) {
-    std::fprintf(stderr, "usage: %s <commands> <expected>\n", argv[0]);
+  if (argc != 4) {
+    std::fprintf(stderr, "usage: %s <commands> <expected> <plan>\n", argv[0]);
     return 2;
   }
   std::ifstream expectation(argv[2]);
   std::string word;
   expectation >> word >> digest;
   const auto expected = ros_graph::parse(expectation);
+  std::ifstream plan_file(argv[3]);
+  auto plan = ros_graph::parse_plan(plan_file);
   const char * port = std::getenv("ROS_GRAPH_HTTP_PORT");
   const int server = listen_on(port ? std::atoi(port) : 8080);
 
@@ -267,9 +281,14 @@ int main(int argc, char ** argv)
     "_ros_graph_supervisor",
     rclcpp::NodeOptions().start_parameter_services(false).start_parameter_event_publisher(false).enable_rosout(false));
   std::thread(serve, server).detach();
+  // Service answers arrive on this thread while the checker waits for them.
+  rclcpp::executors::SingleThreadedExecutor executor;
+  executor.add_node(node);
+  std::thread spinner([&]() {executor.spin();});
   std::thread checker([&]() {
       while (!stopping) {
-        check(*node, expected);
+        const auto inactive = ros_graph::manage(*node, plan);
+        check(*node, expected, plan.containers, inactive);
         std::this_thread::sleep_for(std::chrono::seconds(1));
       }
     });
@@ -318,6 +337,8 @@ int main(int argc, char ** argv)
   }
   stopping = true;
   checker.join();
+  executor.cancel();
+  spinner.join();
   node.reset();
   rclcpp::shutdown();
   // The server thread is still blocked in accept; skip destructors it might use.

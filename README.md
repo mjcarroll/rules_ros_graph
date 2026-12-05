@@ -35,7 +35,8 @@ RMW, an install-style prefix under `/app`, and a small supervisor that stops eve
 The supervisor serves `/livez`, `/readyz` (live graph vs. declaration: nodes, publishers, subscriptions,
 service servers, reliability and durability) and Prometheus `/metrics` on port 8080
 (`ROS_GRAPH_HTTP_PORT`). Parameters, lifecycle state, service clients and actions are not checked.
-No launch or Python. Plain processes only: no containers or launch-activated lifecycle nodes yet.
+No launch or Python. Components are loaded into `component_container` and lifecycle nodes activated by the
+supervisor.
 
 ```
 bazel run //example:robot_image.load

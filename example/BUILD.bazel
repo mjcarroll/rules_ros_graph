@@ -134,3 +134,8 @@ ros_graph(
 )
 
 ros_graph_image(name = "robot_image", graph = ":robot")
+
+# Components in a container, with one lifecycle component and one lifecycle process.
+ros_graph_image(name = "lifecycle_image", graph = ":lifecycle")
+
+ros_graph_image(name = "lifecycle_composed_image", graph = ":lifecycle_composed")

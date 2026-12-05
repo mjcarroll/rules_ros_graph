@@ -17,9 +17,11 @@ cc_test(
 
 cc_binary(
     name = "supervisor",
-    srcs = ["supervisor.cpp"],
+    srcs = ["manage.hpp", "supervisor.cpp"],
     deps = [
         ":compare",
+        "@composition_interfaces//:cc",
+        "@lifecycle_msgs//:cc",
         "@rclcpp//:rclcpp_library",
     ],
 )
